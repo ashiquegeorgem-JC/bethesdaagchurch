@@ -8,7 +8,7 @@ import { IMAGES } from '@/lib/mock-data';
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-ivory text-charcoal py-20">
+    <section className="relative min-h-[85vh] sm:min-h-[90vh] flex flex-col justify-between overflow-hidden bg-ivory text-charcoal pt-16 sm:pt-20 pb-0">
       {/* Sunlit Worship Background Image with Light Peaceful Overlay */}
       <div className="absolute inset-0 z-0">
         <AppImage
@@ -19,11 +19,11 @@ export default function HeroSection() {
           className="object-cover object-center opacity-30 animate-hero-zoom"
         />
         {/* Warm Peaceful Gradient */}
-        <div className="absolute inset-0 bg-gradient-to-b from-ivory/80 via-ivory/60 to-ivory/95 dark:from-charcoal/80 dark:via-charcoal/60 dark:to-charcoal/95" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ivory/80 via-ivory/60 to-ivory/95" />
       </div>
 
       {/* Hero Content */}
-      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-4 pb-6 my-auto">
         {/* Eyebrow */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -43,7 +43,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="font-display font-bold text-display-md sm:text-display-lg lg:text-display-xl leading-[1.08] tracking-tight mb-6 text-charcoal dark:text-ivory"
+          className="font-display font-bold text-display-md sm:text-display-lg lg:text-display-xl leading-[1.08] tracking-tight mb-6 text-charcoal"
         >
           A place to belong.
           <br />
@@ -57,7 +57,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-body-lg sm:text-heading-md text-muted-text dark:text-ivory/80 max-w-2xl mx-auto mb-10 leading-relaxed font-light"
+          className="text-body-lg sm:text-heading-md text-muted-text max-w-2xl mx-auto mb-10 leading-relaxed font-light"
         >
           A community of faith in Bengaluru, growing together through worship, the Word, prayer, and
           fellowship.
@@ -84,21 +84,20 @@ export default function HeroSection() {
             </Button>
           </a>
         </motion.div>
+      </div>
 
-        {/* Scroll Indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.8 }}
-          className="mt-16 flex flex-col items-center gap-2"
-        >
-          <span className="text-[10px] uppercase tracking-widest text-muted-text font-medium">
-            Scroll to explore
-          </span>
-          <div className="w-5 h-9 border border-gold/40 rounded-full flex justify-center p-1">
-            <div className="w-1.5 h-2 bg-gold rounded-full animate-bounce" />
-          </div>
-        </motion.div>
+      {/* Static Nativity Graphic — Absolute Bottom of Hero, Full-Width, Zero Gap */}
+      <div
+        aria-hidden="true"
+        className="relative z-10 w-full pointer-events-none select-none mt-auto leading-none overflow-hidden"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/nativity-hero-bottom.png"
+          alt=""
+          className="w-full h-auto block max-h-[160px] sm:max-h-[200px] md:max-h-[240px] lg:max-h-[280px] xl:max-h-[320px] object-cover object-bottom"
+          loading="eager"
+        />
       </div>
     </section>
   );

@@ -19,7 +19,7 @@ export default function HeroSection() {
           className="object-cover object-center opacity-30 animate-hero-zoom"
         />
         {/* Warm Peaceful Gradient */}
-        <div className="absolute inset-0 bg-gradient-to-b from-ivory/80 via-ivory/60 to-ivory/95 dark:from-charcoal/80 dark:via-charcoal/60 dark:to-charcoal/95" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ivory/80 via-ivory/60 to-ivory/95" />
       </div>
 
       {/* Hero Content */}
@@ -43,7 +43,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="font-display font-bold text-display-md sm:text-display-lg lg:text-display-xl leading-[1.08] tracking-tight mb-6 text-charcoal dark:text-ivory"
+          className="font-display font-bold text-display-md sm:text-display-lg lg:text-display-xl leading-[1.08] tracking-tight mb-6 text-charcoal"
         >
           A place to belong.
           <br />
@@ -57,7 +57,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-body-lg sm:text-heading-md text-muted-text dark:text-ivory/80 max-w-2xl mx-auto mb-10 leading-relaxed font-light"
+          className="text-body-lg sm:text-heading-md text-muted-text max-w-2xl mx-auto mb-10 leading-relaxed font-light"
         >
           A community of faith in Bengaluru, growing together through worship, the Word, prayer, and
           fellowship.
@@ -83,21 +83,6 @@ export default function HeroSection() {
               WATCH ON YOUTUBE
             </Button>
           </a>
-        </motion.div>
-
-        {/* Scroll Indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.8 }}
-          className="mt-16 flex flex-col items-center gap-2"
-        >
-          <span className="text-[10px] uppercase tracking-widest text-muted-text font-medium">
-            Scroll to explore
-          </span>
-          <div className="w-5 h-9 border border-gold/40 rounded-full flex justify-center p-1">
-            <div className="w-1.5 h-2 bg-gold rounded-full animate-bounce" />
-          </div>
         </motion.div>
       </div>
     </section>

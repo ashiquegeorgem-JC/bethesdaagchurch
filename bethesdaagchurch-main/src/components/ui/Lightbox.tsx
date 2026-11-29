@@ -37,54 +37,58 @@ export function Lightbox({ isOpen, onClose, images, currentIndex, onNavigate }: 
         onClick={(e) => {
           if (e.target === e.currentTarget) onClose();
         }}
-        className="fixed inset-0 z-40 flex flex-col items-center justify-between bg-[#FCFAF5]/95 dark:bg-[#1C252B]/95 backdrop-blur-2xl transition-all duration-300"
+        className="fixed inset-0 z-[60] flex flex-col justify-between bg-[#FCFAF5]/98 backdrop-blur-3xl transition-all duration-300 select-none overflow-hidden"
       >
-        {/* Top Header Words (Neat, Light, Clearly Visible Above Image) */}
-        <div className="pt-20 sm:pt-20 pb-2 px-6 text-center max-w-3xl mx-auto z-10 shrink-0">
-          <div className="flex items-center justify-center gap-2 mb-1">
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">
-              MOMENTS OF FAITH
-            </span>
-            <span className="text-xs text-muted-foreground">•</span>
-            <span className="text-xs font-semibold text-foreground/80">
-              Photo {currentIndex + 1} of {images.length}
-            </span>
+        {/* Top Header Bar — Clean light background, crystal clear words */}
+        <header className="relative w-full max-w-5xl mx-auto px-6 pt-6 pb-3 flex items-center justify-between shrink-0 z-20">
+          <div className="flex-1 text-center pr-10 pl-2">
+            <div className="flex items-center justify-center gap-2 mb-1.5 flex-wrap">
+              <span className="text-[12px] font-extrabold uppercase tracking-[0.25em] text-[#B8860B]">
+                MOMENTS OF FAITH
+              </span>
+              <span className="text-xs text-[#6B7280] font-bold">•</span>
+              <span className="text-xs font-bold text-[#1C252B] tracking-wide bg-[#F3EFE6] px-2.5 py-0.5 rounded-full border border-[#E5DFD3]">
+                Photo {currentIndex + 1} of {images.length}
+              </span>
+            </div>
+            <p className="text-sm sm:text-base text-[#1C252B] font-semibold leading-relaxed max-w-2xl mx-auto drop-shadow-sm">
+              Capturing moments of worship, fellowship, and church life at Bethesda AG Church.
+            </p>
           </div>
-          <p className="text-sm sm:text-base text-foreground font-medium leading-snug">
-            Capturing moments of worship, fellowship, and church life at Bethesda AG Church.
-          </p>
-        </div>
 
-        {/* Close Button */}
-        <button
-          onClick={onClose}
-          className="absolute top-20 sm:top-20 right-4 sm:right-8 z-20 p-2.5 rounded-full bg-card hover:bg-muted text-foreground border border-border shadow-md transition-all hover:scale-105"
-          aria-label="Close lightbox"
-        >
-          <svg
-            className="w-5 h-5"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth="2"
+          {/* Close Button */}
+          <button
+            onClick={onClose}
+            className="p-2.5 rounded-full bg-white hover:bg-[#F3EFE6] text-[#1C252B] border border-[#E5DFD3] shadow-md transition-all hover:scale-105 shrink-0"
+            aria-label="Close lightbox"
+            title="Close (Esc)"
           >
-            <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+            <svg
+              className="w-5 h-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth="2.5"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </header>
 
         {/* Previous Button */}
         {currentIndex > 0 && (
           <button
             onClick={() => onNavigate(currentIndex - 1)}
-            className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-card/90 hover:bg-card text-foreground border border-border shadow-lg transition-all hover:scale-110 z-20"
+            className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 p-3.5 rounded-full bg-white/95 hover:bg-white text-[#1C252B] border border-[#E5DFD3] shadow-xl transition-all hover:scale-110 z-30"
             aria-label="Previous image"
+            title="Previous (←)"
           >
             <svg
               className="w-6 h-6"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
-              strokeWidth="2"
+              strokeWidth="2.5"
             >
               <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
             </svg>
@@ -95,48 +99,51 @@ export function Lightbox({ isOpen, onClose, images, currentIndex, onNavigate }: 
         {currentIndex < images.length - 1 && (
           <button
             onClick={() => onNavigate(currentIndex + 1)}
-            className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-card/90 hover:bg-card text-foreground border border-border shadow-lg transition-all hover:scale-110 z-20"
+            className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 p-3.5 rounded-full bg-white/95 hover:bg-white text-[#1C252B] border border-[#E5DFD3] shadow-xl transition-all hover:scale-110 z-30"
             aria-label="Next image"
+            title="Next (→)"
           >
             <svg
               className="w-6 h-6"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
-              strokeWidth="2"
+              strokeWidth="2.5"
             >
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
             </svg>
           </button>
         )}
 
-        {/* Image Display — Beautifully Framed, Uncropped, Natural Aspect Ratio */}
+        {/* Image Stage — Framed cleanly, zero overlap with text */}
         <motion.div
           key={current?.id}
           initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.98 }}
           transition={{ duration: 0.2 }}
-          className="relative flex-1 w-full max-w-5xl flex items-center justify-center px-4 py-2 my-auto"
+          className="relative flex-1 w-full max-w-5xl mx-auto flex items-center justify-center px-4 py-2 min-h-0"
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose();
           }}
         >
-          <div className="relative max-h-[66vh] sm:max-h-[70vh] flex items-center justify-center rounded-2xl overflow-hidden shadow-2xl border border-sand/60 bg-card">
+          <div className="relative flex items-center justify-center rounded-2xl overflow-hidden shadow-2xl border border-[#E5DFD3] bg-white max-h-[68vh] max-w-full">
             <img
               src={current?.image || ''}
               alt="Bethesda AG Church Photo"
-              className="max-h-[66vh] sm:max-h-[70vh] max-w-full w-auto h-auto object-contain block"
+              className="max-h-[68vh] max-w-full w-auto h-auto object-contain block select-none"
             />
           </div>
         </motion.div>
 
-        {/* Bottom Helper Controls */}
-        <div className="pb-4 pt-1 text-center text-xs text-muted-foreground z-10 shrink-0">
-          <span>Click outside or press <kbd className="px-1.5 py-0.5 rounded bg-muted border border-border font-mono text-[10px]">Esc</kbd> to close</span>
-          <span className="mx-2">•</span>
-          <span>Use <kbd className="px-1.5 py-0.5 rounded bg-muted border border-border font-mono text-[10px]">←</kbd> <kbd className="px-1.5 py-0.5 rounded bg-muted border border-border font-mono text-[10px]">→</kbd> to browse</span>
-        </div>
+        {/* Bottom Controls — Clearly visible, dark contrasting text on soft light pill */}
+        <footer className="w-full text-center pb-6 pt-2 shrink-0 z-20">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#374151] bg-white/90 backdrop-blur-md px-5 py-2 rounded-full border border-[#E5DFD3] shadow-sm">
+            <span>Click outside or press <kbd className="px-1.5 py-0.5 rounded bg-[#F3EFE6] border border-[#D1D5DB] font-mono text-[11px] text-[#111827]">Esc</kbd> to close</span>
+            <span className="text-[#9CA3AF]">•</span>
+            <span>Use <kbd className="px-1.5 py-0.5 rounded bg-[#F3EFE6] border border-[#D1D5DB] font-mono text-[11px] text-[#111827]">←</kbd> <kbd className="px-1.5 py-0.5 rounded bg-[#F3EFE6] border border-[#D1D5DB] font-mono text-[11px] text-[#111827]">→</kbd> to browse</span>
+          </div>
+        </footer>
       </div>
     </AnimatePresence>
   );

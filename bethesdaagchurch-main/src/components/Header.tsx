@@ -3,7 +3,6 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import AppImage from '@/components/ui/AppImage';
 import { useApp } from '@/context/AppContext';
-import { ThemeToggle } from './ThemeToggle';
 import { MobileDrawer } from './MobileDrawer';
 import { AnnouncementBar } from './AnnouncementBar';
 
@@ -202,30 +201,8 @@ export default function Header() {
           {/* Right Action Cluster */}
           <div className="flex items-center gap-3">
             <button
-              onClick={() => setSearchOpen(true)}
-              className="p-2 rounded-full text-charcoal/80 dark:text-ivory/80 hover:text-gold hover:bg-muted transition-colors"
-              aria-label="Search"
-            >
-              <svg
-                className="w-5 h-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                />
-              </svg>
-            </button>
-
-            <ThemeToggle />
-
-            <button
               onClick={() => setMobileMenuOpen(true)}
-              className="p-2 text-charcoal dark:text-ivory hover:text-gold lg:hidden transition-colors"
+              className="p-2 text-charcoal hover:text-gold lg:hidden transition-colors"
               aria-label="Open menu"
             >
               <svg

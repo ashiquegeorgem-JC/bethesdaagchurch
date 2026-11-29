@@ -1,6 +1,7 @@
 'use client';
 import React from 'react';
 import LiveSnowfall from './LiveSnowfall';
+import PersistentNativityOverlay from './PersistentNativityOverlay';
 
 export default function ChristmasEffect() {
   return (
@@ -10,6 +11,7 @@ export default function ChristmasEffect() {
       className="pointer-events-none select-none"
     >
       <LiveSnowfall />
+      <PersistentNativityOverlay />
     </div>
   );
 }
