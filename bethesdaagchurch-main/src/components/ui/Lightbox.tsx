@@ -1,7 +1,6 @@
 'use client';
 import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import AppImage from './AppImage';
 
 export interface LightboxProps {
   isOpen: boolean;
@@ -34,15 +33,36 @@ export function Lightbox({ isOpen, onClose, images, currentIndex, onNavigate }: 
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-100 flex items-center justify-center p-4 bg-navy-deep/95 backdrop-blur-2xl">
+      <div
+        onClick={(e) => {
+          if (e.target === e.currentTarget) onClose();
+        }}
+        className="fixed inset-0 z-40 flex flex-col items-center justify-between bg-[#FCFAF5]/95 dark:bg-[#1C252B]/95 backdrop-blur-2xl transition-all duration-300"
+      >
+        {/* Top Header Words (Neat, Light, Clearly Visible Above Image) */}
+        <div className="pt-20 sm:pt-20 pb-2 px-6 text-center max-w-3xl mx-auto z-10 shrink-0">
+          <div className="flex items-center justify-center gap-2 mb-1">
+            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">
+              MOMENTS OF FAITH
+            </span>
+            <span className="text-xs text-muted-foreground">•</span>
+            <span className="text-xs font-semibold text-foreground/80">
+              Photo {currentIndex + 1} of {images.length}
+            </span>
+          </div>
+          <p className="text-sm sm:text-base text-foreground font-medium leading-snug">
+            Capturing moments of worship, fellowship, and church life at Bethesda AG Church.
+          </p>
+        </div>
+
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-6 right-6 z-10 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+          className="absolute top-20 sm:top-20 right-4 sm:right-8 z-20 p-2.5 rounded-full bg-card hover:bg-muted text-foreground border border-border shadow-md transition-all hover:scale-105"
           aria-label="Close lightbox"
         >
           <svg
-            className="w-6 h-6"
+            className="w-5 h-5"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -52,16 +72,11 @@ export function Lightbox({ isOpen, onClose, images, currentIndex, onNavigate }: 
           </svg>
         </button>
 
-        {/* Counter */}
-        <div className="absolute top-6 left-6 text-white/70 text-sm font-medium tracking-widest uppercase">
-          {currentIndex + 1} / {images.length}
-        </div>
-
         {/* Previous Button */}
         {currentIndex > 0 && (
           <button
             onClick={() => onNavigate(currentIndex - 1)}
-            className="absolute left-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors z-10"
+            className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-card/90 hover:bg-card text-foreground border border-border shadow-lg transition-all hover:scale-110 z-20"
             aria-label="Previous image"
           >
             <svg
@@ -80,7 +95,7 @@ export function Lightbox({ isOpen, onClose, images, currentIndex, onNavigate }: 
         {currentIndex < images.length - 1 && (
           <button
             onClick={() => onNavigate(currentIndex + 1)}
-            className="absolute right-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors z-10"
+            className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-card/90 hover:bg-card text-foreground border border-border shadow-lg transition-all hover:scale-110 z-20"
             aria-label="Next image"
           >
             <svg
@@ -95,34 +110,33 @@ export function Lightbox({ isOpen, onClose, images, currentIndex, onNavigate }: 
           </button>
         )}
 
-        {/* Image Display */}
+        {/* Image Display — Beautifully Framed, Uncropped, Natural Aspect Ratio */}
         <motion.div
           key={current?.id}
-          initial={{ opacity: 0, scale: 0.95 }}
+          initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.95 }}
+          exit={{ opacity: 0, scale: 0.98 }}
           transition={{ duration: 0.2 }}
-          className="relative max-w-5xl max-h-[80vh] w-full h-full flex flex-col items-center justify-center"
+          className="relative flex-1 w-full max-w-5xl flex items-center justify-center px-4 py-2 my-auto"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) onClose();
+          }}
         >
-          <div className="relative w-full h-[70vh] rounded-2xl overflow-hidden shadow-2xl">
-            <AppImage
+          <div className="relative max-h-[66vh] sm:max-h-[70vh] flex items-center justify-center rounded-2xl overflow-hidden shadow-2xl border border-sand/60 bg-card">
+            <img
               src={current?.image || ''}
-              alt={current?.caption || 'Gallery photo'}
-              fill
-              className="object-contain"
+              alt="Bethesda AG Church Photo"
+              className="max-h-[66vh] sm:max-h-[70vh] max-w-full w-auto h-auto object-contain block"
             />
           </div>
-          {current?.caption && (
-            <div className="mt-4 text-center">
-              <p className="text-white text-lg font-display font-bold">{current.caption}</p>
-              {current.category && (
-                <p className="text-gold text-xs font-semibold uppercase tracking-wider mt-1">
-                  {current.category}
-                </p>
-              )}
-            </div>
-          )}
         </motion.div>
+
+        {/* Bottom Helper Controls */}
+        <div className="pb-4 pt-1 text-center text-xs text-muted-foreground z-10 shrink-0">
+          <span>Click outside or press <kbd className="px-1.5 py-0.5 rounded bg-muted border border-border font-mono text-[10px]">Esc</kbd> to close</span>
+          <span className="mx-2">•</span>
+          <span>Use <kbd className="px-1.5 py-0.5 rounded bg-muted border border-border font-mono text-[10px]">←</kbd> <kbd className="px-1.5 py-0.5 rounded bg-muted border border-border font-mono text-[10px]">→</kbd> to browse</span>
+        </div>
       </div>
     </AnimatePresence>
   );

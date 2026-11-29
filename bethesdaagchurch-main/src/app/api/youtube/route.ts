@@ -52,14 +52,48 @@ async function scrapeAllVideosFromYouTube(): Promise<YouTubeVideo[]> {
       'Accept-Language': 'en-US,en;q=0.9',
     };
 
-    // Parallel fetch both /streams (for live services) and /videos (for uploads)
-    const [streamsRes, videosRes] = await Promise.all([
+    // Parallel fetch streams, videos, and official YouTube RSS feed
+    const [streamsRes, videosRes, rssRes] = await Promise.all([
       fetch(`https://www.youtube.com/${YOUTUBE_HANDLE}/streams`, { headers, cache: 'no-store' }),
       fetch(`https://www.youtube.com/${YOUTUBE_HANDLE}/videos`, { headers, cache: 'no-store' }),
+      fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${YOUTUBE_CHANNEL_ID}`, { cache: 'no-store' }),
     ]);
 
     const seen = new Set<string>();
     const videos: YouTubeVideo[] = [];
+
+    // 1. Process official YouTube RSS feed (guaranteed fresh latest uploads/streams)
+    if (rssRes.ok) {
+      try {
+        const xml = await rssRes.text();
+        const entries = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)];
+        for (const entry of entries) {
+          const content = entry[1];
+          const videoId = content.match(/<yt:videoId>([^<]+)<\/yt:videoId>/)?.[1];
+          const title = content.match(/<title>([^<]+)<\/title>/)?.[1];
+          const published = content.match(/<published>([^<]+)<\/published>/)?.[1];
+          if (videoId && title && !seen.has(videoId)) {
+            seen.add(videoId);
+            videos.push({
+              id: videoId,
+              title: title.replace(/&amp;/g, '&'),
+              thumbnail: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+              publishedAt: published
+                ? new Date(published).toLocaleDateString('en-IN', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                  })
+                : 'Recently streamed',
+              url: `https://www.youtube.com/watch?v=${videoId}`,
+              embedUrl: `https://www.youtube.com/embed/${videoId}`,
+            });
+          }
+        }
+      } catch (err) {
+        console.warn('[YT API] RSS parse error:', err);
+      }
+    }
 
     function extractFromHtml(html: string) {
       const match =

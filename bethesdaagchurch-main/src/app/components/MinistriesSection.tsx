@@ -27,12 +27,12 @@ export default function MinistriesSection() {
               transition={{ delay: idx * 0.1 }}
               className="group bg-card border border-sand rounded-3xl overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
             >
-              <div className="relative aspect-[16/10] overflow-hidden">
+              <div className="relative aspect-video overflow-hidden bg-card">
                 <AppImage
                   src={ministry.image}
                   alt={ministry.name}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="object-contain"
                 />
               </div>
               <div className="p-6 sm:p-8 space-y-3">

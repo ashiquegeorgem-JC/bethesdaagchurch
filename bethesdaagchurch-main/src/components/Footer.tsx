@@ -95,11 +95,6 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/about/leadership" className="hover:text-gold transition-colors">
-                  Leadership Team
-                </Link>
-              </li>
-              <li>
                 <Link href="/messages" className="hover:text-gold transition-colors">
                   Sermon Library
                 </Link>

@@ -4,9 +4,9 @@ import AppImage from '@/components/ui/AppImage';
 
 const ministries = [
   {
-    name: "Children's Ministry",
+    name: 'Children Ministry',
     tagline: 'Raising the next generation for God',
-    desc: "Our children's ministry creates a safe, joyful, and biblically rich environment for kids from birth through 12 years. Through creative storytelling, worship, and age-appropriate teaching, we help children discover who God is and how much He loves them.",
+    desc: 'Our children ministry creates a safe, joyful, and biblically rich environment for kids from birth through 12 years. Through creative storytelling, worship, and age-appropriate teaching, we help children discover who God is and how much He loves them.',
     icon: 'M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
     img: 'https://img.rocket.new/generatedImages/rocket_gen_img_1a29ce817-1772666844552.png',
     imgAlt:

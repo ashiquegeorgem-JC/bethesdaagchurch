@@ -55,14 +55,13 @@ export default function MinistriesPage() {
                 key={m.id}
                 className="group bg-card border border-border rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between"
               >
-                <div className="relative aspect-[16/10] overflow-hidden">
+                <div className="relative aspect-video overflow-hidden bg-card">
                   <AppImage
                     src={m.image}
                     alt={m.name}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="object-contain"
                   />
-                  <div className="absolute inset-0 bg-navy/20 mix-blend-multiply" />
                 </div>
 
                 <div className="p-6 space-y-2">

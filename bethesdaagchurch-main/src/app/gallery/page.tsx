@@ -3,22 +3,16 @@ import React, { useState } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
-import AppImage from '@/components/ui/AppImage';
 import { Lightbox } from '@/components/ui/Lightbox';
 import { SearchOverlay } from '@/components/ui/SearchOverlay';
 import { ToastContainer } from '@/components/ui/Toast';
 import { Modal } from '@/components/ui/Modal';
 import { AIChat } from '@/components/AIChat';
-import { GALLERY_CATEGORIES, GALLERY_ITEMS, IMAGES } from '@/lib/mock-data';
+import { GALLERY_ITEMS } from '@/lib/mock-data';
 
 export default function GalleryPage() {
-  const [category, setCategory] = useState('All');
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
-
-  const filteredItems = GALLERY_ITEMS.filter(
-    (item) => category === 'All' || item.category === category
-  );
 
   const openImage = (index: number) => {
     setCurrentIndex(index);
@@ -34,17 +28,8 @@ export default function GalleryPage() {
         </div>
 
         {/* Hero */}
-        <section className="relative bg-navy text-ivory text-center py-20 overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            <AppImage
-              src={IMAGES.worship2}
-              alt="Gallery background"
-              fill
-              className="object-cover opacity-20 filter brightness-75 scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-navy/80 via-navy/90 to-navy" />
-          </div>
-          <div className="max-w-4xl mx-auto px-4 relative z-10">
+        <section className="bg-navy text-ivory text-center py-16">
+          <div className="max-w-4xl mx-auto px-4">
             <span className="text-overline font-semibold uppercase tracking-[0.25em] text-gold">
               MOMENTS OF FAITH
             </span>
@@ -52,61 +37,38 @@ export default function GalleryPage() {
               Photo Gallery
             </h1>
             <p className="text-body-lg text-ivory/90 max-w-2xl mx-auto leading-relaxed">
-              Capturing moments of worship, fellowship, outreach, and community life at Bethesda AG
-              Church.
+              Capturing moments of worship, fellowship, and church life at Bethesda AG Church.
             </p>
           </div>
         </section>
 
-        {/* Category Filters */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-10">
-          <div className="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar py-2">
-            {GALLERY_CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setCategory(cat)}
-                className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${
-                  category === cat
-                    ? 'bg-gold text-navy-deep font-bold shadow-md'
-                    : 'bg-card text-foreground border border-border hover:border-gold'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        </section>
-
-        {/* Gallery Grid */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {filteredItems.map((item, idx) => (
+        {/* Gallery — True Masonry (unusual arrangement, photos fully visible, no cropping) */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-12">
+          <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-3 space-y-3">
+            {GALLERY_ITEMS.map((item, idx) => (
               <div
                 key={item.id}
                 onClick={() => openImage(idx)}
-                className="group relative aspect-[4/3] rounded-2xl overflow-hidden cursor-pointer border border-border shadow-sm hover:shadow-2xl transition-all duration-300"
+                className="break-inside-avoid group relative rounded-2xl overflow-hidden cursor-pointer border border-border shadow-sm hover:shadow-2xl hover:border-gold/60 transition-all duration-300 bg-sand/10"
               >
-                <AppImage
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
                   src={item.image}
-                  alt={item.caption}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  alt="Bethesda AG Church"
+                  className="w-full h-auto block object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                  loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                  <span className="text-[10px] text-gold font-bold uppercase">{item.category}</span>
-                  <h4 className="font-display font-bold text-white text-sm">{item.caption}</h4>
-                </div>
               </div>
             ))}
           </div>
         </section>
       </main>
 
-      {/* Lightbox Modal */}
+      {/* Lightbox */}
       <Lightbox
         isOpen={lightboxOpen}
         onClose={() => setLightboxOpen(false)}
-        images={filteredItems}
+        images={GALLERY_ITEMS}
         currentIndex={currentIndex}
         onNavigate={setCurrentIndex}
       />

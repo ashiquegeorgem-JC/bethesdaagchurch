@@ -17,7 +17,14 @@ export default function SingleMinistryPage({ params }: { params: Promise<{ slug:
   const resolvedParams = use(params);
   const { addToast, openModal, closeModal } = useApp();
 
-  const ministry = MINISTRIES.find((m) => m.slug === resolvedParams.slug) || MINISTRIES[0];
+  const ministry =
+    MINISTRIES.find(
+      (m) =>
+        m.slug === resolvedParams.slug ||
+        m.id === resolvedParams.slug ||
+        (m.slug === 'children' && resolvedParams.slug === 'childrens') ||
+        (m.slug === 'prayer-ministry' && resolvedParams.slug === 'prayer')
+    ) || MINISTRIES[0];
 
   const handleJoinClick = () => {
     openModal({
@@ -80,14 +87,25 @@ export default function SingleMinistryPage({ params }: { params: Promise<{ slug:
           />
         </div>
 
-        {/* Hero */}
-        <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="relative aspect-[21/9] rounded-3xl overflow-hidden border border-border shadow-2xl">
-            <AppImage src={ministry.image} alt={ministry.name} fill className="object-cover" />
-            <div className="absolute inset-0 bg-navy/40" />
-            <Badge variant="gold" className="absolute top-6 left-6 font-bold">
-              {ministry.ageGroup || 'Ministry'}
-            </Badge>
+        {/* Ministry Artwork */}
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div className="relative w-full rounded-3xl overflow-hidden border border-border shadow-lg bg-card">
+            <AppImage
+              src={ministry.image}
+              alt={ministry.name}
+              width={1280}
+              height={720}
+              className="w-full h-auto object-contain block"
+              priority
+            />
+            {ministry.ageGroup && (
+              <Badge
+                variant="gold"
+                className="absolute top-4 left-4 sm:top-6 sm:left-6 font-bold shadow-md"
+              >
+                {ministry.ageGroup}
+              </Badge>
+            )}
           </div>
 
           <div className="bg-card border border-border p-8 rounded-3xl shadow-sm mt-6 space-y-6">

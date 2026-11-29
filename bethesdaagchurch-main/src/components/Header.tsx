@@ -9,7 +9,7 @@ import { AnnouncementBar } from './AnnouncementBar';
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
-  const { setSearchOpen, mobileMenuOpen, setMobileMenuOpen, isLive } = useApp();
+  const { setSearchOpen, mobileMenuOpen, setMobileMenuOpen, isLive, liveVideo } = useApp();
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
   useEffect(() => {
@@ -57,44 +57,12 @@ export default function Header() {
               Home
             </Link>
 
-            {/* About dropdown */}
-            <div
-              className="relative"
-              onMouseEnter={() => setOpenDropdown('about')}
-              onMouseLeave={() => setOpenDropdown(null)}
+            <Link
+              href="/about"
+              className="text-body-sm font-medium text-charcoal/90 dark:text-ivory/90 hover:text-gold transition-colors"
             >
-              <Link
-                href="/about"
-                className="text-body-sm font-medium text-charcoal/90 dark:text-ivory/90 hover:text-gold transition-colors flex items-center gap-1 py-2"
-              >
-                About
-                <svg
-                  className="w-3.5 h-3.5 text-gold"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </Link>
-              {openDropdown === 'about' && (
-                <div className="absolute top-full left-0 w-48 bg-card border border-sand rounded-xl shadow-xl p-2 space-y-1 z-50 animate-fade-in">
-                  <Link
-                    href="/about"
-                    className="block px-3 py-2 text-xs font-medium text-foreground hover:text-gold hover:bg-muted rounded-lg transition-colors"
-                  >
-                    Our Story
-                  </Link>
-                  <Link
-                    href="/about/leadership"
-                    className="block px-3 py-2 text-xs font-medium text-foreground hover:text-gold hover:bg-muted rounded-lg transition-colors"
-                  >
-                    Leadership Team
-                  </Link>
-                </div>
-              )}
-            </div>
+              About
+            </Link>
 
             {/* Ministries dropdown */}
             <div
@@ -126,10 +94,10 @@ export default function Header() {
                     All Ministries
                   </Link>
                   <Link
-                    href="/ministries/childrens"
+                    href="/ministries/children"
                     className="block px-3 py-2 text-xs font-medium text-foreground hover:text-gold hover:bg-muted rounded-lg transition-colors"
                   >
-                    Children&apos;s Ministry
+                    Children Ministry
                   </Link>
                   <Link
                     href="/ministries/youth"
@@ -223,56 +191,12 @@ export default function Header() {
               Events
             </Link>
 
-            {/* Resources dropdown */}
-            <div
-              className="relative"
-              onMouseEnter={() => setOpenDropdown('resources')}
-              onMouseLeave={() => setOpenDropdown(null)}
+            <Link
+              href="/gallery"
+              className="text-body-sm font-medium text-charcoal/90 dark:text-ivory/90 hover:text-gold transition-colors"
             >
-              <Link
-                href="/resources"
-                className="text-body-sm font-medium text-charcoal/90 dark:text-ivory/90 hover:text-gold transition-colors flex items-center gap-1 py-2"
-              >
-                Resources
-                <svg
-                  className="w-3.5 h-3.5 text-gold"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </Link>
-              {openDropdown === 'resources' && (
-                <div className="absolute top-full left-0 w-52 bg-card border border-sand rounded-xl shadow-xl p-2 space-y-1 z-50 animate-fade-in">
-                  <Link
-                    href="/resources/devotionals"
-                    className="block px-3 py-2 text-xs font-medium text-foreground hover:text-gold hover:bg-muted rounded-lg"
-                  >
-                    Daily Devotionals
-                  </Link>
-                  <Link
-                    href="/gallery"
-                    className="block px-3 py-2 text-xs font-medium text-foreground hover:text-gold hover:bg-muted rounded-lg"
-                  >
-                    Photo Gallery
-                  </Link>
-                  <Link
-                    href="/community/groups"
-                    className="block px-3 py-2 text-xs font-medium text-foreground hover:text-gold hover:bg-muted rounded-lg"
-                  >
-                    Small Group Finder
-                  </Link>
-                  <Link
-                    href="/prayer"
-                    className="block px-3 py-2 text-xs font-medium text-foreground hover:text-gold hover:bg-muted rounded-lg"
-                  >
-                    Prayer Requests
-                  </Link>
-                </div>
-              )}
-            </div>
+              Gallery
+            </Link>
           </nav>
 
           {/* Right Action Cluster */}

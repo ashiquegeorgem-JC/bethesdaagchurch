@@ -73,116 +73,163 @@ export const CHURCH_INFO = {
 // ── Leaders ───────────────────────────────────────────────────
 export const LEADERS = [
   {
-    id: 'pastor-samuel',
-    name: 'Pastor Samuel Thomas',
-    role: 'Senior Pastor',
+    id: 'rev-binu-j-mathew',
+    name: 'Rev Binu J Mathew',
+    role: 'Senior Pastor & Youth Director',
     image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80',
-    bio: "Pastor Samuel has served Bethesda AG Church for over 20 years, leading with a heart for worship, teaching, and community transformation. His vision is to see every person encounter God's love and purpose.",
-    email: 'samuel@bethesdaag.org',
   },
   {
-    id: 'pastor-grace',
-    name: 'Pastor Grace Thomas',
+    id: 'pas-daniel-subbaramu',
+    name: 'Pas Daniel Subbaramu',
     role: 'Associate Pastor',
-    image: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&q=80',
-    bio: "Pastor Grace oversees women's ministry, counseling, and community care. Her compassion and wisdom have touched countless lives in the congregation.",
-    email: 'grace@bethesdaag.org',
-  },
-  {
-    id: 'pastor-david',
-    name: 'Pastor David Joseph',
-    role: 'Youth Pastor',
     image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80',
-    bio: 'Pastor David leads the youth and young adults ministry with energy and passion. He believes in empowering the next generation to discover their calling.',
-    email: 'david@bethesdaag.org',
   },
   {
-    id: 'pastor-ruth',
-    name: 'Ruth Mathews',
-    role: 'Worship Director',
-    image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80',
-    bio: 'Ruth leads the worship ministry, creating an atmosphere where people can encounter God through music and praise.',
-    email: 'ruth@bethesdaag.org',
+    id: 'rev-binu-g-wilson',
+    name: 'Rev Binu G Wilson',
+    role: 'Associate Pastor',
+    image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80',
   },
   {
-    id: 'elder-john',
-    name: 'John Peter',
-    role: 'Church Elder',
+    id: 'pas-sham-kumar',
+    name: 'Pas Sham Kumar',
+    role: 'Associate Pastor & Hospitality Ministry',
     image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80',
-    bio: 'Elder John has been a pillar of Bethesda for over 15 years, serving in governance, mentorship, and missions outreach.',
-    email: 'john@bethesdaag.org',
   },
   {
-    id: 'deacon-mary',
-    name: 'Mary Philip',
-    role: "Children's Ministry Director",
-    image: 'https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=400&q=80',
-    bio: "Mary leads the children's ministry with creativity and love, nurturing young hearts in faith and character.",
-    email: 'mary@bethesdaag.org',
+    id: 'pas-akash-d-roy',
+    name: 'Pas Akash D Roy',
+    role: 'Associate Pastor & Media Ministry',
+    image: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80',
+  },
+  {
+    id: 'bro-dainel-m-k',
+    name: 'Bro Dainel M K',
+    role: 'Church Elder',
+    image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&q=80',
+  },
+  {
+    id: 'bro-jobin-george',
+    name: 'Bro Jobin George',
+    role: 'Worship Director',
+    image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&q=80',
+  },
+  {
+    id: 'sis-lisi-samson',
+    name: 'Sis Lisi Samson',
+    role: 'Children Ministry Director',
+    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80',
+  },
+  {
+    id: 'sis-esther',
+    name: 'Sis Esther',
+    role: 'Greeters Ministry Director',
+    image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80',
+  },
+  {
+    id: 'bro-anniyappan',
+    name: 'Bro Anniyappan',
+    role: 'Translation Ministry & Care Cell Director',
+    image: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=400&q=80',
+  },
+  {
+    id: 'bro-raju-sis-shilpa',
+    name: 'Bro Raju & Sis Shilpa',
+    role: 'Evangelism Ministry Director',
+    image: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&q=80',
+  },
+  {
+    id: 'sis-shantha',
+    name: 'Sis Shantha',
+    role: 'Maintenance Ministry Director',
+    image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&q=80',
   },
 ];
 
 // ── Sermons ───────────────────────────────────────────────────
 export const SERMONS = [
   {
-    id: 'walking-in-faith',
-    slug: 'walking-in-faith',
-    title: 'Walking in Faith',
-    speaker: 'Pastor Samuel Thomas',
-    date: '2026-08-03',
-    duration: '42 min',
-    series: 'Foundations of Faith',
+    id: 'in-the-masters-hands',
+    slug: 'in-the-masters-hands',
+    title: "In The Master's Hands | Matthew 14: 15 - 21",
+    speaker: 'Rev Binu J Mathew',
+    date: '2026-11-22',
+    duration: '52 min',
+    series: 'Sunday Celebration',
     category: 'Faith',
-    bibleRef: 'Hebrews 11:1-6',
-    image: IMAGES.worship1,
+    bibleRef: 'Matthew 14:15-21',
+    image: 'https://i.ytimg.com/vi/peJIC5cBvTA/hqdefault.jpg',
     description:
-      'Discover what it means to live by faith in a world that demands certainty. Pastor Samuel explores the timeless truths of Hebrews 11 and how they apply to our everyday lives.',
+      'What you have in your hands may feel small, but when placed into the hands of Jesus, it multiplies. Rev Binu J Mathew delivers an inspiring message on surrender, faith, and the miraculous provision of God.',
     transcript:
-      'Today I want to talk about faith. Not just the kind we sing about, but the kind that transforms how we live every single day...',
+      'When the disciples looked at the five loaves and two fish, they saw insufficiency. But when Jesus took them into His hands and gave thanks, everything shifted...',
     notes:
-      '1. Faith is the substance of things hoped for\n2. Faith pleases God\n3. Faith requires action\n4. Faith grows through testing',
-    videoUrl: 'https://www.youtube.com/watch?v=oc9skZnxK7w',
-    youtubeId: 'oc9skZnxK7w',
+      '1. Acknowledge what you have\n2. Place it into the Master\'s hands\n3. Give thanks before the breakthrough\n4. Watch God multiply what is surrendered',
+    videoUrl: 'https://www.youtube.com/watch?v=peJIC5cBvTA',
+    youtubeId: 'peJIC5cBvTA',
     audioUrl: '#',
   },
   {
-    id: 'the-power-of-prayer',
-    slug: 'the-power-of-prayer',
-    title: 'The Power of Prayer',
-    speaker: 'Pastor Grace Thomas',
-    date: '2026-07-27',
+    id: 'word-of-god-3rd-service',
+    slug: 'word-of-god-3rd-service',
+    title: 'Word Of God | 3rd Service Celebration',
+    speaker: 'Rev Binu J Mathew',
+    date: '2026-11-22',
+    duration: '48 min',
+    series: 'Sunday Word',
+    category: 'Word',
+    bibleRef: 'Hebrews 4:12',
+    image: 'https://i.ytimg.com/vi/wc8_F87P8Fo/hqdefault.jpg',
+    description:
+      'Join Rev Binu J Mathew for a powerful Spirit-led exposition of God\'s Word, empowering your spirit and grounding your week in divine truth and peace.',
+    transcript:
+      'God\'s Word is living, active, and sharper than any two-edged sword. As we receive His truth today, expect transformation in every area of your life...',
+    notes:
+      '1. The power of hearing God\'s voice\n2. Aligning our thoughts with scripture\n3. Living out the Word in daily situations',
+    videoUrl: 'https://www.youtube.com/watch?v=wc8_F87P8Fo',
+    youtubeId: 'wc8_F87P8Fo',
+    audioUrl: '#',
+  },
+  {
+    id: 'communion-sunday-rev-binu',
+    slug: 'communion-sunday-rev-binu',
+    title: 'Communion Sunday | Remember His Sacrifice',
+    speaker: 'Rev Binu J Mathew',
+    date: '2026-11-15',
+    duration: '45 min',
+    series: 'Communion Service',
+    category: 'Worship',
+    bibleRef: '1 Corinthians 11:23-26',
+    image: 'https://i.ytimg.com/vi/KkNvQhcGNfA/hqdefault.jpg',
+    description:
+      'A deeply moving message on the covenant of Communion, honoring the sacrifice of Jesus Christ and partaking in His healing, redemption, and grace.',
+    transcript:
+      'As often as you eat this bread and drink this cup, you proclaim the Lord\'s death until He comes. Communion is not a ritual; it is an encounter with the living Christ...',
+    notes:
+      '1. Remembering the price paid\n2. Examining our hearts in love\n3. Partaking of His healing and covenant promises',
+    videoUrl: 'https://www.youtube.com/watch?v=KkNvQhcGNfA',
+    youtubeId: 'KkNvQhcGNfA',
+    audioUrl: '#',
+  },
+  {
+    id: 'the-lost-sheep-why-it-went-astray',
+    slug: 'the-lost-sheep-why-it-went-astray',
+    title: 'The Lost Sheep: Why Did It Go Astray? | Luke 15:1-9',
+    speaker: 'Bro John Vincent',
+    date: '2026-11-15',
     duration: '38 min',
-    series: 'Prayer Life',
-    category: 'Prayer',
-    bibleRef: 'James 5:13-18',
-    image: IMAGES.prayer,
+    series: 'The Heart of the Shepherd',
+    category: 'Evangelism',
+    bibleRef: 'Luke 15:1-9',
+    image: 'https://i.ytimg.com/vi/QXbCk6JCLt4/hqdefault.jpg',
     description:
-      'Prayer is not just a religious exercise — it is the lifeline of every believer. Pastor Grace shares powerful insights on developing a vibrant prayer life.',
+      'Bro John Vincent explores the parables of the lost sheep and lost coin, unveiling the relentless, pursuing love of our Heavenly Father for the wandering soul.',
     transcript:
-      'Prayer changes things. I know many of you have heard that before, but today I want us to go deeper...',
+      'The shepherd does not wait for the sheep to find its way back. He leaves the ninety-nine and goes into the wilderness to seek and to save that which was lost...',
     notes:
-      '1. Prayer is our direct line to God\n2. Persistent prayer produces results\n3. Prayer in community multiplies impact',
-    videoUrl: 'https://www.youtube.com/watch?v=oc9skZnxK7w',
-    youtubeId: 'oc9skZnxK7w',
-    audioUrl: '#',
-  },
-  {
-    id: 'identity-in-christ',
-    slug: 'identity-in-christ',
-    title: 'Identity in Christ',
-    speaker: 'Pastor David Joseph',
-    date: '2026-07-20',
-    duration: '35 min',
-    series: 'Who You Are',
-    category: 'Identity',
-    bibleRef: '2 Corinthians 5:17',
-    image: IMAGES.cross,
-    description:
-      'In a world that constantly tries to define who you are, discover your true identity as found in Christ Jesus.',
-    transcript: "Who are you? It's a question the world tries to answer for us every day...",
-    notes:
-      '1. You are a new creation\n2. Your identity is not in your performance\n3. You are chosen and beloved',
-    videoUrl: '#',
+      '1. How the drift begins unnoticed\n2. The heart of the Good Shepherd\n3. The joy in heaven over one soul returning',
+    videoUrl: 'https://www.youtube.com/watch?v=QXbCk6JCLt4',
+    youtubeId: 'QXbCk6JCLt4',
     audioUrl: '#',
   },
   {
@@ -260,160 +307,93 @@ export const SERMON_SPEAKERS = [
 export const SERMON_TOPICS = ['Faith', 'Prayer', 'Identity', 'Grace', 'Community', 'Purpose'];
 
 // ── Events ────────────────────────────────────────────────────
-export const EVENTS = [
+export interface EventItem {
+  id: string;
+  slug: string;
+  title: string;
+  subtitle?: string;
+  date: string;
+  endDate?: string;
+  time: string;
+  location: string;
+  category?: string;
+  image: string;
+  featured?: boolean;
+  description: string;
+  speakers?: string[];
+  schedule?: { day: string; items: string[] }[];
+}
+
+// NOTE: Keep events sorted by date ascending. New events added must follow the same order.
+// When adding new events, insert them in chronological order so the UI renders them correctly.
+export const EVENTS: EventItem[] = [
   {
-    id: 'youth-conference-2026',
-    slug: 'youth-conference-2026',
-    title: 'Youth Conference 2026',
-    subtitle: 'ARISE — Igniting the Next Generation',
-    date: '2026-09-12',
-    endDate: '2026-09-14',
-    time: '9:00 AM – 9:00 PM',
-    location: 'Bethesda AG Church',
-    category: 'Conference',
-    image: IMAGES.youth,
+    id: 'refresh-prayers-fasting-2026',
+    slug: 'refresh-prayers-fasting-2026',
+    title: 'REFRESH — Prayers and Fasting',
+    subtitle: 'Re-Examine, Return and Renew',
+    date: '2026-12-07',
+    endDate: '2026-12-12',
+    time: '10 AM – 1 PM | 2 PM – 4 PM | 6:30 PM – 8:30 PM',
+    location: 'Bethesda AG Church, Rajajinagar, Bangalore',
+    category: 'Prayer',
+    image: '/images/events/1st.jpeg',
     featured: true,
     description:
-      'Three days of powerful worship, inspiring messages, and life-changing encounters. This annual conference brings together young people from across the region for an unforgettable experience.',
-    speakers: ['Pastor David Joseph', 'Guest Speaker TBA'],
-    schedule: [
-      {
-        day: 'Day 1 — Sept 12',
-        items: [
-          '9:00 AM Registration',
-          '10:00 AM Opening Session',
-          '12:30 PM Lunch',
-          '2:00 PM Workshops',
-          '6:00 PM Evening Rally',
-        ],
-      },
-      {
-        day: 'Day 2 — Sept 13',
-        items: [
-          '9:00 AM Morning Worship',
-          '10:30 AM Main Session',
-          '12:30 PM Lunch',
-          '2:00 PM Activities',
-          '6:00 PM Evening Rally',
-        ],
-      },
-      {
-        day: 'Day 3 — Sept 14',
-        items: ['9:00 AM Final Session', '11:00 AM Commissioning', '12:30 PM Closing Lunch'],
-      },
-    ],
-    registrationOpen: true,
+      'A time to reexamine our lives, correct and make new decisions to live right.\n\n' +
+      '"Let us test and examine our ways, and return to the Lord." — Lamentations 3:40\n\n' +
+      'Everyday Timings: 10 AM to 1 PM | 2 PM to 4 PM | 6:30 PM to 8:30 PM\n' +
+      'Fellowship Dinner for All: Monday to Thursday\n\n' +
+      'Anointed men and Women will minister on all days.',
   },
   {
-    id: 'prayer-night',
-    slug: 'prayer-night',
-    title: 'Night of Prayer',
-    subtitle: 'Seeking His Face Together',
-    date: '2026-08-22',
-    time: '7:00 PM – 10:00 PM',
-    location: 'Main Sanctuary',
+    id: 'thanksgiving-prayers-2026',
+    slug: 'thanksgiving-prayers-2026',
+    title: 'Thanksgiving Prayers',
+    subtitle: 'As the Year Comes to an End',
+    date: '2026-12-28',
+    endDate: '2026-12-30',
+    time: '11 AM – 2 PM | 6 PM – 9 PM',
+    location: 'Bethesda AG Church, Rajajinagar, Bangalore',
     category: 'Prayer',
-    image: IMAGES.prayer,
-    featured: false,
+    image: '/images/events/2nd.jpeg',
+    featured: true,
     description:
-      "Join us for an extended time of corporate prayer, worship, and seeking God's presence together.",
-    speakers: ['Pastor Samuel Thomas'],
-    schedule: [],
-    registrationOpen: false,
+      '"Give thanks to the Lord because he is good and his faithful love never ends. Let those he rescued from trouble and gathered from east, west, north, and south declare his goodness and rejoice in his lasting grace together today." — Psalm 107:1–3\n\n' +
+      'Everyday Timings: 11 AM to 2 PM | 6 PM to 9 PM\n' +
+      'Followed by Dinner every night.\n\n' +
+      'Anointed men and Women will minister on all days.',
   },
   {
-    id: 'womens-retreat',
-    slug: 'womens-retreat',
-    title: "Women's Retreat",
-    subtitle: 'Refresh — Renew — Restore',
-    date: '2026-10-03',
-    endDate: '2026-10-05',
-    time: 'All Day',
-    location: 'Hill Country Resort, Coorg',
-    category: 'Community',
-    image: IMAGES.women,
-    featured: false,
-    description:
-      'A weekend getaway designed for women to rest, reconnect with God, and build lasting friendships.',
-    speakers: ['Pastor Grace Thomas'],
-    schedule: [],
-    registrationOpen: true,
-  },
-  {
-    id: 'kids-vbs',
-    slug: 'kids-vbs',
-    title: 'Vacation Bible School',
-    subtitle: "Adventure Island — Discovering God's Truth",
-    date: '2026-11-15',
-    endDate: '2026-11-20',
-    time: '9:00 AM – 1:00 PM',
-    location: 'Bethesda AG Church',
-    category: 'Kids',
-    image: IMAGES.kids,
-    featured: false,
-    description:
-      'A fun-filled week of Bible stories, crafts, games, and worship for children ages 5-12.',
-    speakers: ['Mary Philip'],
-    schedule: [],
-    registrationOpen: true,
-  },
-  {
-    id: 'worship-night',
-    slug: 'worship-night',
-    title: 'Worship Night',
-    subtitle: 'An Evening of Praise',
-    date: '2026-08-29',
-    time: '6:30 PM – 9:00 PM',
-    location: 'Main Sanctuary',
+    id: 'year-end-musical-worship-2026',
+    slug: 'year-end-musical-worship-2026',
+    title: 'Year-End Musical Worship & Gratitude Celebration',
+    subtitle: 'Year-End Celebration',
+    date: '2026-12-31',
+    time: '11 AM – 1 PM',
+    location: 'Bethesda AG Church, Rajajinagar, Bangalore',
     category: 'Worship',
-    image: IMAGES.worship2,
-    featured: false,
+    image: '/images/events/3rd.jpeg',
+    featured: true,
     description:
-      "An evening dedicated entirely to worship. Come as you are and experience God's presence through music and praise.",
-    speakers: ['Ruth Mathews'],
-    schedule: [],
-    registrationOpen: false,
-  },
-  {
-    id: 'community-outreach',
-    slug: 'community-outreach',
-    title: 'Community Outreach Day',
-    subtitle: 'Love in Action',
-    date: '2026-09-06',
-    time: '8:00 AM – 2:00 PM',
-    location: 'Various Locations',
-    category: 'Outreach',
-    image: IMAGES.outreach,
-    featured: false,
-    description:
-      'Join us as we serve our community through practical acts of love and kindness. Multiple service projects available for all ages.',
-    speakers: [],
-    schedule: [],
-    registrationOpen: true,
+      '"Let the word of Christ dwell in you richly, teaching and admonishing one another in all wisdom, singing psalms and hymns and spiritual songs, with thankfulness in your hearts to God." — Colossians 3:16–17\n\n' +
+      'Join us as we close the year in worship, gratitude, and celebration of God\'s faithfulness.\n\n' +
+      'Thursday, 31st December 2026 | 11 AM to 1 PM',
   },
 ];
 
-export const EVENT_CATEGORIES = [
-  'All',
-  'Worship',
-  'Youth',
-  'Kids',
-  'Prayer',
-  'Conference',
-  'Outreach',
-  'Community',
-];
+export const EVENT_CATEGORIES = ['All', 'Prayer', 'Worship'];
 
 // ── Ministries ────────────────────────────────────────────────
 export const MINISTRIES = [
   {
-    id: 'childrens',
-    slug: 'childrens',
-    name: "Children's Ministry",
+    id: 'children',
+    slug: 'children',
+    name: 'Children Ministry',
     shortDesc: 'Nurturing young hearts in faith, fun, and friendship.',
     description:
-      "Our Children's Ministry provides a safe, engaging environment where children can learn about God's love through age-appropriate teaching, creative activities, and meaningful relationships. From nursery through elementary, every child is valued and loved.",
-    image: IMAGES.kids,
+      "Our Children Ministry provides a safe, engaging environment where children can learn about God's love through age-appropriate teaching, creative activities, and meaningful relationships. From nursery through elementary, every child is valued and loved.",
+    image: '/images/ministries/children-ministry.jpeg',
     vision:
       "To raise a generation that knows God's Word, lives with purpose, and impacts the world.",
     leaders: ['Mary Philip'],
@@ -427,7 +407,7 @@ export const MINISTRIES = [
     shortDesc: 'Empowering teens to discover their identity and purpose in Christ.',
     description:
       'Our Youth Ministry is a vibrant community where teenagers can explore their faith, build lasting friendships, and develop leadership skills. Through worship, small groups, and service projects, we help teens navigate life with biblical foundations.',
-    image: IMAGES.youth,
+    image: '/images/ministries/youth-ministry.jpeg',
     vision:
       'To see every young person discover their God-given identity and live boldly for Christ.',
     leaders: ['Pastor David Joseph'],
@@ -441,7 +421,7 @@ export const MINISTRIES = [
     shortDesc: "Leading the congregation into God's presence through music and praise.",
     description:
       "Our Worship Ministry brings together musicians, vocalists, and tech volunteers who are passionate about creating an atmosphere of authentic worship. We believe worship is more than music — it's a lifestyle of surrender and praise.",
-    image: IMAGES.worship1,
+    image: '/images/ministries/worship-ministry.jpeg',
     vision:
       "To create environments where people encounter God's presence through Spirit-led worship.",
     leaders: ['Ruth Mathews'],
@@ -455,7 +435,7 @@ export const MINISTRIES = [
     shortDesc: 'Shepherding souls with compassion, counsel, and biblical wisdom.',
     description:
       'Our Pastoral Ministry is committed to caring for every member of the Bethesda family. Through counseling, visitation, discipleship, and prayer, our pastoral team walks alongside individuals and families in every season of life.',
-    image: IMAGES.bible,
+    image: '/images/ministries/pastoral-ministry.jpeg',
     vision: 'To shepherd every soul with the love and wisdom of Christ.',
     leaders: ['Pastor Samuel Thomas', 'Pastor Grace Thomas'],
     meetingTime: 'By appointment',
@@ -468,7 +448,7 @@ export const MINISTRIES = [
     shortDesc: 'Taking the Good News of Jesus to every street, home, and heart.',
     description:
       'Our Evangelism Ministry is passionate about sharing the Gospel with boldness and love. Through outreach programs, street evangelism, door-to-door visits, and community events, we carry the message of hope to those who have not yet heard.',
-    image: IMAGES.outreach,
+    image: '/images/ministries/evangelism-ministry.jpeg',
     vision:
       'To see every person in our city and beyond encounter the saving grace of Jesus Christ.',
     leaders: ['Pastor Samuel Thomas'],
@@ -482,7 +462,7 @@ export const MINISTRIES = [
     shortDesc: "Breaking language barriers so all can hear God's Word clearly.",
     description:
       "Our Translation Ministry ensures that the message of God's love is accessible to everyone, regardless of their language. We provide real-time translation and multilingual resources for our diverse congregation spanning Kannada, Tamil, Malayalam, Telugu, Hindi, and English.",
-    image: IMAGES.gathering,
+    image: '/images/ministries/translation-ministry.jpeg',
     vision: 'To make the Gospel accessible in every tongue spoken among our people.',
     leaders: ['Pastor Samuel Thomas'],
     meetingTime: 'All Sunday services',
@@ -495,7 +475,7 @@ export const MINISTRIES = [
     shortDesc: 'Welcoming every person who walks through our doors with warmth.',
     description:
       'Our Greeters Ministry is the first smile every visitor sees. Our dedicated team of welcomers ensures that every person who steps into Bethesda AG Church feels seen, valued, and at home from the moment they arrive.',
-    image: IMAGES.community,
+    image: '/images/ministries/greeters-ministry.jpeg',
     vision: 'To make every person feel genuinely welcomed and loved from their very first step.',
     leaders: ['John Peter'],
     meetingTime: 'Every Sunday service',
@@ -508,7 +488,7 @@ export const MINISTRIES = [
     shortDesc: 'Creating a warm, welcoming atmosphere through fellowship and care.',
     description:
       'Our Hospitality Ministry serves the congregation and guests through the gift of fellowship. From preparing refreshments and meals for church events to organizing fellowship gatherings, this team reflects the warmth and generosity of Christ.',
-    image: IMAGES.family,
+    image: '/images/ministries/hospitality-ministry.jpeg',
     vision:
       "To reflect Christ's love through genuine hospitality, making every gathering a celebration of community.",
     leaders: ['Pastor Grace Thomas'],
@@ -522,7 +502,7 @@ export const MINISTRIES = [
     shortDesc: 'Keeping our house of God beautiful, safe, and ready for worship.',
     description:
       'Our Facilities & Maintenance Ministry is the backbone of our physical church operations. This dedicated team ensures our worship spaces, classrooms, and grounds are always clean, well-maintained, and prepared to welcome the congregation.',
-    image: IMAGES.cross,
+    image: '/images/ministries/facilities-maintenance-ministry.jpeg',
     vision: 'To honor God by caring excellently for the space where His people gather.',
     leaders: ['John Peter'],
     meetingTime: 'Weekly service',
@@ -535,7 +515,7 @@ export const MINISTRIES = [
     shortDesc: "Amplifying God's message through technology, sound, and visuals.",
     description:
       'Our Media Ministry handles all audio, video, photography, live streaming, and digital communication for Bethesda AG Church. From Sunday services to special events, this team works tirelessly behind the scenes to ensure every message is heard clearly and reaches far beyond our walls.',
-    image: IMAGES.concert,
+    image: '/images/ministries/media-ministry.jpeg',
     vision:
       'To use technology and creativity as powerful tools to spread the Gospel to every corner of the world.',
     leaders: ['Ruth Mathews'],
@@ -549,7 +529,7 @@ export const MINISTRIES = [
     shortDesc: 'Interceding for the church, community, and nations.',
     description:
       "Our Prayer Ministry is the backbone of everything we do. We believe in the power of corporate and individual prayer to transform lives, heal the broken, and advance God's kingdom.",
-    image: IMAGES.prayer,
+    image: '/images/ministries/prayer-ministry.jpeg',
     vision: 'To be a house of prayer for all nations.',
     leaders: ['Pastor Samuel Thomas'],
     meetingTime: 'Wednesdays 7:00 PM, Daily 6:00 AM',
@@ -802,28 +782,62 @@ export const DEVOTIONALS = [
 
 // ── Gallery Items ─────────────────────────────────────────────
 export const GALLERY_ITEMS = [
-  { id: 'g1', image: IMAGES.worship1, category: 'Worship', caption: 'Sunday Celebration Service' },
-  { id: 'g2', image: IMAGES.youth, category: 'Youth', caption: 'Youth Fellowship Night' },
-  { id: 'g3', image: IMAGES.kids, category: 'Kids', caption: "Children's Sunday School" },
-  { id: 'g4', image: IMAGES.community, category: 'Community', caption: 'Church Picnic 2026' },
-  { id: 'g5', image: IMAGES.prayer, category: 'Worship', caption: 'Night of Prayer' },
-  { id: 'g6', image: IMAGES.outreach, category: 'Outreach', caption: 'Community Service Day' },
-  { id: 'g7', image: IMAGES.worship2, category: 'Worship', caption: 'Christmas Eve Service' },
-  { id: 'g8', image: IMAGES.gathering, category: 'Community', caption: 'Small Group Gathering' },
-  { id: 'g9', image: IMAGES.baptism, category: 'Events', caption: 'Water Baptism Service' },
-  { id: 'g10', image: IMAGES.concert, category: 'Events', caption: 'Worship Conference 2026' },
-  { id: 'g11', image: IMAGES.family, category: 'Community', caption: 'Family Sunday' },
-  { id: 'g12', image: IMAGES.bible, category: 'Youth', caption: 'Bible Study Group' },
-];
-
-export const GALLERY_CATEGORIES = [
-  'All',
-  'Worship',
-  'Youth',
-  'Kids',
-  'Events',
-  'Outreach',
-  'Community',
+  { id: "bagc-photo-01", image: "/images/gallery/bagc-01.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-02", image: "/images/gallery/bagc-02.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-03", image: "/images/gallery/bagc-03.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-04", image: "/images/gallery/bagc-04.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-05", image: "/images/gallery/bagc-05.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-06", image: "/images/gallery/bagc-06.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-07", image: "/images/gallery/bagc-07.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-08", image: "/images/gallery/bagc-08.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-09", image: "/images/gallery/bagc-09.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-10", image: "/images/gallery/bagc-10.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-11", image: "/images/gallery/bagc-11.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-12", image: "/images/gallery/bagc-12.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-13", image: "/images/gallery/bagc-13.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-14", image: "/images/gallery/bagc-14.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-15", image: "/images/gallery/bagc-15.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-16", image: "/images/gallery/bagc-16.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-17", image: "/images/gallery/bagc-17.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-18", image: "/images/gallery/bagc-18.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-19", image: "/images/gallery/bagc-19.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-20", image: "/images/gallery/bagc-20.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-21", image: "/images/gallery/bagc-21.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-22", image: "/images/gallery/bagc-22.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-23", image: "/images/gallery/bagc-23.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-24", image: "/images/gallery/bagc-24.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-25", image: "/images/gallery/bagc-25.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-26", image: "/images/gallery/bagc-26.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-27", image: "/images/gallery/bagc-27.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-28", image: "/images/gallery/bagc-28.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-29", image: "/images/gallery/bagc-29.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-30", image: "/images/gallery/bagc-30.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-31", image: "/images/gallery/bagc-31.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-32", image: "/images/gallery/bagc-32.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-33", image: "/images/gallery/bagc-33.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-34", image: "/images/gallery/bagc-34.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-35", image: "/images/gallery/bagc-35.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-36", image: "/images/gallery/bagc-36.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-37", image: "/images/gallery/bagc-37.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-38", image: "/images/gallery/bagc-38.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-39", image: "/images/gallery/bagc-39.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-40", image: "/images/gallery/bagc-40.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-41", image: "/images/gallery/bagc-41.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-42", image: "/images/gallery/bagc-42.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-43", image: "/images/gallery/bagc-43.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-44", image: "/images/gallery/bagc-44.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-45", image: "/images/gallery/bagc-45.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-46", image: "/images/gallery/bagc-46.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-47", image: "/images/gallery/bagc-47.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-48", image: "/images/gallery/bagc-48.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-49", image: "/images/gallery/bagc-49.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-50", image: "/images/gallery/bagc-50.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-51", image: "/images/gallery/bagc-51.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-52", image: "/images/gallery/bagc-52.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-53", image: "/images/gallery/bagc-53.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-54", image: "/images/gallery/bagc-54.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-55", image: "/images/gallery/bagc-55.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-56", image: "/images/gallery/bagc-56.jpeg", aspect: "portrait" },
 ];
 
 // ── Admin Dashboard Stats ─────────────────────────────────────
@@ -940,7 +954,7 @@ export const VISIT_CARDS = [
   {
     icon: 'Baby',
     title: 'Kids',
-    description: "Safe, fun children's programs available during all services for ages 0-12.",
+    description: 'Safe, fun children programs available during all services for ages 0-12.',
   },
   {
     icon: 'Accessibility',

@@ -12,20 +12,13 @@ export interface MobileDrawerProps {
 
 const MENU_ITEMS = [
   { label: 'Home', href: '/' },
-  {
-    label: 'About',
-    href: '/about',
-    sub: [
-      { label: 'Our Story', href: '/about' },
-      { label: 'Leadership', href: '/about/leadership' },
-    ],
-  },
+  { label: 'About', href: '/about' },
   {
     label: 'Ministries',
     href: '/ministries',
     sub: [
       { label: 'All Ministries', href: '/ministries' },
-      { label: "Children's Ministry", href: '/ministries/childrens' },
+      { label: 'Children Ministry', href: '/ministries/children' },
       { label: 'Youth Ministry', href: '/ministries/youth' },
       { label: 'Worship Ministry', href: '/ministries/worship' },
       { label: 'Pastoral Ministry', href: '/ministries/pastoral' },
@@ -49,14 +42,7 @@ const MENU_ITEMS = [
       { label: 'Prayer', href: '/prayer' },
     ],
   },
-  {
-    label: 'Resources',
-    href: '/resources',
-    sub: [
-      { label: 'Devotionals', href: '/resources/devotionals' },
-      { label: 'Gallery', href: '/gallery' },
-    ],
-  },
+  { label: 'Gallery', href: '/gallery' },
   { label: 'Give', href: '/give' },
   { label: 'Contact', href: '/contact' },
 ];

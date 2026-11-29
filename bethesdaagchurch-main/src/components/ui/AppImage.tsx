@@ -110,21 +110,38 @@ const AppImage = memo(function AppImage({
   ]);
 
   if (fill) {
+    const objectFit = props.style?.objectFit || (className.includes('object-contain') ? 'contain' : 'cover');
     return (
       <div className="relative" style={{ width: '100%', height: '100%' }}>
         <Image
           {...imageProps}
           fill
           sizes={sizes || '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'}
-          style={{ objectFit: 'cover' }}
           {...props}
+          style={{ ...props.style, objectFit }}
         />
       </div>
     );
   }
 
   return (
-    <Image {...imageProps} width={width || 400} height={height || 300} sizes={sizes} {...props} />
+    <Image
+      {...imageProps}
+      width={width || 1280}
+      height={height || 720}
+      sizes={sizes}
+      {...props}
+      style={{
+        width: className.includes('w-full') ? '100%' : undefined,
+        height: className.includes('h-auto') ? 'auto' : undefined,
+        objectFit: className.includes('object-contain')
+          ? 'contain'
+          : className.includes('object-cover')
+            ? 'cover'
+            : undefined,
+        ...props.style,
+      }}
+    />
   );
 });
 

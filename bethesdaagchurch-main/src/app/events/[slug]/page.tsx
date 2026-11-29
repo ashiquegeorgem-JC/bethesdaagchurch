@@ -1,5 +1,6 @@
 'use client';
-import React, { use, useState } from 'react';
+import React, { use } from 'react';
+import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/Button';
@@ -11,24 +12,60 @@ import { SearchOverlay } from '@/components/ui/SearchOverlay';
 import { ToastContainer } from '@/components/ui/Toast';
 import { Modal } from '@/components/ui/Modal';
 import { AIChat } from '@/components/AIChat';
-import { useApp } from '@/context/AppContext';
 
 export default function SingleEventPage({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = use(params);
-  const { addToast } = useApp();
-  const [submitted, setSubmitted] = useState(false);
 
-  const event = EVENTS.find((e) => e.slug === resolvedParams.slug) || EVENTS[0];
+  const event = EVENTS.find((e) => e.slug === resolvedParams.slug);
 
-  const handleRegister = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-    addToast({
-      type: 'success',
-      title: 'Registration Successful!',
-      message: `You are registered for ${event.title}. Confirmation email sent!`,
+  function formatDate(dateStr: string) {
+    return new Date(dateStr).toLocaleDateString('en-IN', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
     });
-  };
+  }
+
+  if (!event) {
+    return (
+      <>
+        <Header />
+        <main className="min-h-[70vh] bg-background flex flex-col items-center justify-center p-6 text-center">
+          <div className="bg-card border border-border p-10 rounded-3xl max-w-lg shadow-sm space-y-4">
+            <div className="w-14 h-14 mx-auto rounded-2xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold">
+              <svg
+                className="w-7 h-7"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth="1.75"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                />
+              </svg>
+            </div>
+            <h1 className="font-display font-bold text-2xl text-foreground">Event Not Found</h1>
+            <p className="text-body-sm text-muted-foreground">
+              This event may have already taken place or is not yet published.
+            </p>
+            <Link href="/events">
+              <Button variant="gold" size="sm">
+                ← BACK TO EVENTS
+              </Button>
+            </Link>
+          </div>
+        </main>
+        <Footer />
+        <SearchOverlay />
+        <ToastContainer />
+        <Modal />
+        <AIChat />
+      </>
+    );
+  }
 
   return (
     <>
@@ -38,25 +75,58 @@ export default function SingleEventPage({ params }: { params: Promise<{ slug: st
           <Breadcrumbs items={[{ label: 'Events', href: '/events' }, { label: event.title }]} />
         </div>
 
-        {/* Hero Image & Overview */}
-        <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="relative aspect-[21/9] rounded-3xl overflow-hidden border border-border shadow-2xl">
-            <AppImage src={event.image} alt={event.title} fill className="object-cover" />
-            <div className="absolute inset-0 bg-navy/40" />
-            <Badge variant="gold" className="absolute top-6 left-6 font-bold">
-              {event.category}
-            </Badge>
+        {/* Top Reminder Strip */}
+        <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+          <div className="bg-gradient-to-r from-navy via-navy-deep to-navy border border-gold/40 text-ivory rounded-2xl p-4 shadow-lg flex items-center gap-3">
+            <span className="w-10 h-10 rounded-xl bg-gold/20 border border-gold/40 flex items-center justify-center text-gold shrink-0">
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+                />
+              </svg>
+            </span>
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-gold">
+                Event Reminder
+              </span>
+              <p className="text-sm font-semibold text-white">
+                Scheduled for {formatDate(event.date)}{(event as any).endDate ? ` – ${formatDate((event as any).endDate)}` : ''} — {event.location}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Full Poster Display Section */}
+        <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div className="rounded-3xl overflow-hidden border border-border shadow-2xl bg-card">
+            <img
+              src={event.image}
+              alt={event.title}
+              className="w-full h-auto block object-contain"
+            />
           </div>
 
-          <div className="bg-card border border-border p-8 rounded-3xl shadow-sm mt-6 space-y-6">
+          {/* Event Details Card */}
+          <div className="bg-card border border-border p-8 sm:p-10 rounded-3xl shadow-sm mt-8 space-y-6">
             <div className="space-y-2">
-              <span className="text-xs text-gold font-bold uppercase">
-                {event.date} • {event.time}
+              <span className="text-xs text-gold font-bold uppercase tracking-wider">
+                {formatDate(event.date)}{(event as any).endDate ? ` – ${formatDate((event as any).endDate)}` : ''} • {event.time}
               </span>
-              <h1 className="font-display font-bold text-display-md text-foreground">
+              <h1 className="font-display font-bold text-display-md text-foreground leading-tight">
                 {event.title}
               </h1>
-              <p className="text-body text-muted-foreground font-medium flex items-center gap-1.5">
+              {event.subtitle && (
+                <p className="text-base text-gold font-medium">{event.subtitle}</p>
+              )}
+              <p className="text-body text-muted-foreground font-medium flex items-center gap-2 pt-1">
                 <svg
                   className="w-4 h-4 text-gold shrink-0"
                   fill="none"
@@ -82,23 +152,25 @@ export default function SingleEventPage({ params }: { params: Promise<{ slug: st
             <hr className="border-border" />
 
             <div>
-              <h3 className="font-display font-bold text-heading-md text-foreground mb-2">
-                About This Event
+              <h3 className="font-display font-bold text-heading-md text-foreground mb-3">
+                Event Details
               </h3>
-              <p className="text-body text-muted-foreground leading-relaxed">{event.description}</p>
+              <p className="text-body text-muted-foreground leading-relaxed whitespace-pre-line">
+                {event.description}
+              </p>
             </div>
 
             {/* Schedule if available */}
             {event.schedule && event.schedule.length > 0 && (
               <div>
                 <h3 className="font-display font-bold text-heading-md text-foreground mb-4">
-                  Event Schedule
+                  Schedule
                 </h3>
                 <div className="space-y-4">
                   {event.schedule.map((dayItem, i) => (
                     <div
                       key={i}
-                      className="p-4 bg-input border border-border rounded-2xl space-y-2"
+                      className="p-4 bg-muted border border-border rounded-2xl space-y-2"
                     >
                       <h4 className="font-display font-bold text-base text-gold">{dayItem.day}</h4>
                       <ul className="list-disc list-inside text-xs text-muted-foreground space-y-1">
@@ -111,83 +183,14 @@ export default function SingleEventPage({ params }: { params: Promise<{ slug: st
                 </div>
               </div>
             )}
-          </div>
-        </section>
 
-        {/* Registration Section */}
-        <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="bg-navy text-ivory border border-gold/30 p-8 rounded-3xl shadow-2xl">
-            <h2 className="font-display font-bold text-heading-xl text-gold mb-2">
-              Register for Event
-            </h2>
-            <p className="text-body-sm text-ivory/80 mb-6">
-              Reserve your spot now. Registration is free and open to everyone.
-            </p>
-
-            {submitted ? (
-              <div className="p-6 bg-emerald-500/20 border border-emerald-500/40 rounded-2xl text-center space-y-3">
-                <span className="text-4xl">✓</span>
-                <h3 className="font-display font-bold text-heading-md text-emerald-400">
-                  Registration Successful!
-                </h3>
-                <p className="text-xs text-ivory/80">
-                  Thank you for registering for {event.title}. We look forward to seeing you!
-                </p>
-                <Button variant="gold" size="sm" onClick={() => setSubmitted(false)}>
-                  Register Another Person
+            <div className="pt-4 border-t border-border flex items-center justify-between">
+              <Link href="/events">
+                <Button variant="outline" size="sm">
+                  ← BACK TO ALL EVENTS
                 </Button>
-              </div>
-            ) : (
-              <form onSubmit={handleRegister} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-ivory mb-1">Full Name</label>
-                  <input
-                    required
-                    type="text"
-                    placeholder="Sarah Johnson"
-                    className="w-full px-4 py-3 bg-navy-deep border border-gold/30 rounded-xl text-ivory focus:outline-none focus:ring-2 focus:ring-gold text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-ivory mb-1">
-                    Email Address
-                  </label>
-                  <input
-                    required
-                    type="email"
-                    placeholder="sarah@example.com"
-                    className="w-full px-4 py-3 bg-navy-deep border border-gold/30 rounded-xl text-ivory focus:outline-none focus:ring-2 focus:ring-gold text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-ivory mb-1">
-                    Phone Number
-                  </label>
-                  <input
-                    required
-                    type="tel"
-                    placeholder="+91 98765 43210"
-                    className="w-full px-4 py-3 bg-navy-deep border border-gold/30 rounded-xl text-ivory focus:outline-none focus:ring-2 focus:ring-gold text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-ivory mb-1">
-                    Number of Attendees
-                  </label>
-                  <select className="w-full px-4 py-3 bg-navy-deep border border-gold/30 rounded-xl text-ivory focus:outline-none focus:ring-2 focus:ring-gold text-sm">
-                    <option>1 Attendee</option>
-                    <option>2 Attendees</option>
-                    <option>3 Attendees</option>
-                    <option>4+ Attendees</option>
-                  </select>
-                </div>
-                <div className="sm:col-span-2 pt-2">
-                  <Button type="submit" variant="gold" className="w-full py-3.5 text-base">
-                    COMPLETE REGISTRATION
-                  </Button>
-                </div>
-              </form>
-            )}
+              </Link>
+            </div>
           </div>
         </section>
       </main>

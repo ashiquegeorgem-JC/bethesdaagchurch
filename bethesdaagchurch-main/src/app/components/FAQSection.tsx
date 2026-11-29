@@ -19,8 +19,8 @@ const faqs = [
     a: 'Our services are conducted in Kannada, Tamil, Malayalam, English, Telugu, and Hindi — ensuring everyone can worship in their heart language.',
   },
   {
-    q: "Is there a children's church or nursery available?",
-    a: "Yes! We have Children's School during Sunday services with engaging, age-appropriate lessons for kids to learn about God's love in a safe and fun setting.",
+    q: 'Is there a children church or nursery available?',
+    a: "Yes! We have Children School during Sunday services with engaging, age-appropriate lessons for kids to learn about God's love in a safe and fun setting.",
   },
   {
     q: 'How can I request prayer or counseling?',
