@@ -7,7 +7,10 @@ import { EVENTS } from '@/lib/mock-data';
 export function AnnouncementBar() {
   const { showAnnouncement, dismissAnnouncement } = useApp();
 
-  const nextEvent = EVENTS[0] || null;
+  const sortedEvents = [...EVENTS].sort(
+    (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
+  );
+  const nextEvent = sortedEvents[0] || null;
 
   // If there are no upcoming events or if dismissed, do not show any notification
   if (!showAnnouncement || !nextEvent) return null;

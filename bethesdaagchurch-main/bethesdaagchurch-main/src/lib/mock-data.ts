@@ -328,6 +328,40 @@ export interface EventItem {
 // When adding new events, insert them in chronological order so the UI renders them correctly.
 export const EVENTS: EventItem[] = [
   {
+    id: 'sunday-praise-worship-dec-06-2026',
+    slug: 'sunday-praise-worship-dec-06-2026',
+    title: 'Sunday Praise & Worship — Dr P G Vargis & Ps Lily Vargis',
+    subtitle: 'Ministering in All Three Services',
+    date: '2026-12-06',
+    time: '7:30 AM – 9:30 AM | 9:30 AM – 11:30 AM | 11:30 AM – 1:30 PM',
+    location: 'Bethesda AG Church, Rajajinagar, Bangalore',
+    category: 'Worship',
+    image: '/images/events/sunday-praise-worship-dec-06.jpg',
+    featured: true,
+    speakers: ['Dr P G Vargis', 'Ps Lily Vargis'],
+    description:
+      '"Loving God... Loving People... Inspiring the World..." — Matthew 22:37–40 & Acts 1:8\n\n' +
+      'Join us on Sunday, 06 December 2026 for Praise & Worship with Dr P G Vargis & Ps Lily Vargis, ministering in all three services.\n\n' +
+      '1st Service: 7:30 AM – 9:30 AM (Language: Kannada – Tamil)\n' +
+      '2nd Service: 9:30 AM – 11:30 AM (Language: Malayalam – Kannada)\n' +
+      '3rd Service: 11:30 AM – 1:30 PM (Language: English – Telugu)\n\n' +
+      'Contact: 9850400800 | bethesdachurchag.org',
+    schedule: [
+      {
+        day: '1st Service — 7:30 AM – 9:30 AM',
+        items: ['Language: Kannada – Tamil', 'With Dr P G Vargis & Ps Lily Vargis'],
+      },
+      {
+        day: '2nd Service — 9:30 AM – 11:30 AM',
+        items: ['Language: Malayalam – Kannada', 'With Dr P G Vargis & Ps Lily Vargis'],
+      },
+      {
+        day: '3rd Service — 11:30 AM – 1:30 PM',
+        items: ['Language: English – Telugu', 'With Dr P G Vargis & Ps Lily Vargis'],
+      },
+    ],
+  },
+  {
     id: 'refresh-prayers-fasting-2026',
     slug: 'refresh-prayers-fasting-2026',
     title: 'REFRESH — Prayers and Fasting',
@@ -782,398 +816,62 @@ export const DEVOTIONALS = [
 
 // ── Gallery Items ─────────────────────────────────────────────
 export const GALLERY_ITEMS = [
-  {
-    "id": "bagc-photo-01",
-    "image": "/images/gallery/bagc-01.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-02",
-    "image": "/images/gallery/bagc-02.jpeg",
-    "aspect": "landscape",
-    "width": 1280,
-    "height": 960
-  },
-  {
-    "id": "bagc-photo-03",
-    "image": "/images/gallery/bagc-03.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-04",
-    "image": "/images/gallery/bagc-04.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-05",
-    "image": "/images/gallery/bagc-05.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-06",
-    "image": "/images/gallery/bagc-06.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-07",
-    "image": "/images/gallery/bagc-07.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-08",
-    "image": "/images/gallery/bagc-08.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-09",
-    "image": "/images/gallery/bagc-09.jpeg",
-    "aspect": "landscape",
-    "width": 1280,
-    "height": 960
-  },
-  {
-    "id": "bagc-photo-10",
-    "image": "/images/gallery/bagc-10.jpeg",
-    "aspect": "landscape",
-    "width": 1280,
-    "height": 960
-  },
-  {
-    "id": "bagc-photo-11",
-    "image": "/images/gallery/bagc-11.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-12",
-    "image": "/images/gallery/bagc-12.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-13",
-    "image": "/images/gallery/bagc-13.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-14",
-    "image": "/images/gallery/bagc-14.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-15",
-    "image": "/images/gallery/bagc-15.jpeg",
-    "aspect": "landscape",
-    "width": 1280,
-    "height": 960
-  },
-  {
-    "id": "bagc-photo-16",
-    "image": "/images/gallery/bagc-16.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-17",
-    "image": "/images/gallery/bagc-17.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-18",
-    "image": "/images/gallery/bagc-18.jpeg",
-    "aspect": "landscape",
-    "width": 1280,
-    "height": 960
-  },
-  {
-    "id": "bagc-photo-19",
-    "image": "/images/gallery/bagc-19.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-20",
-    "image": "/images/gallery/bagc-20.jpeg",
-    "aspect": "landscape",
-    "width": 1280,
-    "height": 960
-  },
-  {
-    "id": "bagc-photo-21",
-    "image": "/images/gallery/bagc-21.jpeg",
-    "aspect": "landscape",
-    "width": 1280,
-    "height": 960
-  },
-  {
-    "id": "bagc-photo-22",
-    "image": "/images/gallery/bagc-22.jpeg",
-    "aspect": "landscape",
-    "width": 1280,
-    "height": 960
-  },
-  {
-    "id": "bagc-photo-23",
-    "image": "/images/gallery/bagc-23.jpeg",
-    "aspect": "landscape",
-    "width": 1280,
-    "height": 960
-  },
-  {
-    "id": "bagc-photo-24",
-    "image": "/images/gallery/bagc-24.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-25",
-    "image": "/images/gallery/bagc-25.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-26",
-    "image": "/images/gallery/bagc-26.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-27",
-    "image": "/images/gallery/bagc-27.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-28",
-    "image": "/images/gallery/bagc-28.jpeg",
-    "aspect": "landscape",
-    "width": 1280,
-    "height": 960
-  },
-  {
-    "id": "bagc-photo-29",
-    "image": "/images/gallery/bagc-29.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-30",
-    "image": "/images/gallery/bagc-30.jpeg",
-    "aspect": "landscape",
-    "width": 1280,
-    "height": 960
-  },
-  {
-    "id": "bagc-photo-31",
-    "image": "/images/gallery/bagc-31.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-32",
-    "image": "/images/gallery/bagc-32.jpeg",
-    "aspect": "landscape",
-    "width": 1280,
-    "height": 960
-  },
-  {
-    "id": "bagc-photo-33",
-    "image": "/images/gallery/bagc-33.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-34",
-    "image": "/images/gallery/bagc-34.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-35",
-    "image": "/images/gallery/bagc-35.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-36",
-    "image": "/images/gallery/bagc-36.jpeg",
-    "aspect": "landscape",
-    "width": 1280,
-    "height": 960
-  },
-  {
-    "id": "bagc-photo-37",
-    "image": "/images/gallery/bagc-37.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-38",
-    "image": "/images/gallery/bagc-38.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-39",
-    "image": "/images/gallery/bagc-39.jpeg",
-    "aspect": "landscape",
-    "width": 1280,
-    "height": 960
-  },
-  {
-    "id": "bagc-photo-40",
-    "image": "/images/gallery/bagc-40.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-41",
-    "image": "/images/gallery/bagc-41.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-42",
-    "image": "/images/gallery/bagc-42.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-43",
-    "image": "/images/gallery/bagc-43.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-44",
-    "image": "/images/gallery/bagc-44.jpeg",
-    "aspect": "landscape",
-    "width": 1280,
-    "height": 960
-  },
-  {
-    "id": "bagc-photo-45",
-    "image": "/images/gallery/bagc-45.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-46",
-    "image": "/images/gallery/bagc-46.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-47",
-    "image": "/images/gallery/bagc-47.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-48",
-    "image": "/images/gallery/bagc-48.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-49",
-    "image": "/images/gallery/bagc-49.jpeg",
-    "aspect": "landscape",
-    "width": 1280,
-    "height": 960
-  },
-  {
-    "id": "bagc-photo-50",
-    "image": "/images/gallery/bagc-50.jpeg",
-    "aspect": "landscape",
-    "width": 1280,
-    "height": 960
-  },
-  {
-    "id": "bagc-photo-51",
-    "image": "/images/gallery/bagc-51.jpeg",
-    "aspect": "landscape",
-    "width": 1280,
-    "height": 960
-  },
-  {
-    "id": "bagc-photo-52",
-    "image": "/images/gallery/bagc-52.jpeg",
-    "aspect": "landscape",
-    "width": 1280,
-    "height": 960
-  },
-  {
-    "id": "bagc-photo-53",
-    "image": "/images/gallery/bagc-53.jpeg",
-    "aspect": "landscape",
-    "width": 1280,
-    "height": 960
-  },
-  {
-    "id": "bagc-photo-54",
-    "image": "/images/gallery/bagc-54.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-55",
-    "image": "/images/gallery/bagc-55.jpeg",
-    "aspect": "portrait",
-    "width": 960,
-    "height": 1280
-  },
-  {
-    "id": "bagc-photo-56",
-    "image": "/images/gallery/bagc-56.jpeg",
-    "aspect": "landscape",
-    "width": 1280,
-    "height": 960
-  }
+  { id: "bagc-photo-01", image: "/images/gallery/bagc-01.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-02", image: "/images/gallery/bagc-02.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-03", image: "/images/gallery/bagc-03.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-04", image: "/images/gallery/bagc-04.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-05", image: "/images/gallery/bagc-05.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-06", image: "/images/gallery/bagc-06.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-07", image: "/images/gallery/bagc-07.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-08", image: "/images/gallery/bagc-08.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-09", image: "/images/gallery/bagc-09.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-10", image: "/images/gallery/bagc-10.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-11", image: "/images/gallery/bagc-11.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-12", image: "/images/gallery/bagc-12.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-13", image: "/images/gallery/bagc-13.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-14", image: "/images/gallery/bagc-14.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-15", image: "/images/gallery/bagc-15.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-16", image: "/images/gallery/bagc-16.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-17", image: "/images/gallery/bagc-17.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-18", image: "/images/gallery/bagc-18.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-19", image: "/images/gallery/bagc-19.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-20", image: "/images/gallery/bagc-20.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-21", image: "/images/gallery/bagc-21.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-22", image: "/images/gallery/bagc-22.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-23", image: "/images/gallery/bagc-23.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-24", image: "/images/gallery/bagc-24.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-25", image: "/images/gallery/bagc-25.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-26", image: "/images/gallery/bagc-26.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-27", image: "/images/gallery/bagc-27.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-28", image: "/images/gallery/bagc-28.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-29", image: "/images/gallery/bagc-29.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-30", image: "/images/gallery/bagc-30.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-31", image: "/images/gallery/bagc-31.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-32", image: "/images/gallery/bagc-32.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-33", image: "/images/gallery/bagc-33.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-34", image: "/images/gallery/bagc-34.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-35", image: "/images/gallery/bagc-35.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-36", image: "/images/gallery/bagc-36.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-37", image: "/images/gallery/bagc-37.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-38", image: "/images/gallery/bagc-38.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-39", image: "/images/gallery/bagc-39.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-40", image: "/images/gallery/bagc-40.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-41", image: "/images/gallery/bagc-41.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-42", image: "/images/gallery/bagc-42.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-43", image: "/images/gallery/bagc-43.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-44", image: "/images/gallery/bagc-44.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-45", image: "/images/gallery/bagc-45.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-46", image: "/images/gallery/bagc-46.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-47", image: "/images/gallery/bagc-47.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-48", image: "/images/gallery/bagc-48.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-49", image: "/images/gallery/bagc-49.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-50", image: "/images/gallery/bagc-50.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-51", image: "/images/gallery/bagc-51.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-52", image: "/images/gallery/bagc-52.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-53", image: "/images/gallery/bagc-53.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-54", image: "/images/gallery/bagc-54.jpeg", aspect: "landscape" },
+  { id: "bagc-photo-55", image: "/images/gallery/bagc-55.jpeg", aspect: "portrait" },
+  { id: "bagc-photo-56", image: "/images/gallery/bagc-56.jpeg", aspect: "portrait" },
 ];
 
 // ── Admin Dashboard Stats ─────────────────────────────────────

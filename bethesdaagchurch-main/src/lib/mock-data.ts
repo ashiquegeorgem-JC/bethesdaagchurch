@@ -328,6 +328,40 @@ export interface EventItem {
 // When adding new events, insert them in chronological order so the UI renders them correctly.
 export const EVENTS: EventItem[] = [
   {
+    id: 'sunday-praise-worship-dec-06-2026',
+    slug: 'sunday-praise-worship-dec-06-2026',
+    title: 'Sunday Praise & Worship — Dr P G Vargis & Ps Lily Vargis',
+    subtitle: 'Ministering in All Three Services',
+    date: '2026-12-06',
+    time: '7:30 AM – 9:30 AM | 9:30 AM – 11:30 AM | 11:30 AM – 1:30 PM',
+    location: 'Bethesda AG Church, Rajajinagar, Bangalore',
+    category: 'Worship',
+    image: '/images/events/sunday-praise-worship-dec-06.jpg',
+    featured: true,
+    speakers: ['Dr P G Vargis', 'Ps Lily Vargis'],
+    description:
+      '"Loving God... Loving People... Inspiring the World..." — Matthew 22:37–40 & Acts 1:8\n\n' +
+      'Join us on Sunday, 06 December 2026 for Praise & Worship with Dr P G Vargis & Ps Lily Vargis, ministering in all three services.\n\n' +
+      '1st Service: 7:30 AM – 9:30 AM (Language: Kannada – Tamil)\n' +
+      '2nd Service: 9:30 AM – 11:30 AM (Language: Malayalam – Kannada)\n' +
+      '3rd Service: 11:30 AM – 1:30 PM (Language: English – Telugu)\n\n' +
+      'Contact: 9850400800 | bethesdachurchag.org',
+    schedule: [
+      {
+        day: '1st Service — 7:30 AM – 9:30 AM',
+        items: ['Language: Kannada – Tamil', 'With Dr P G Vargis & Ps Lily Vargis'],
+      },
+      {
+        day: '2nd Service — 9:30 AM – 11:30 AM',
+        items: ['Language: Malayalam – Kannada', 'With Dr P G Vargis & Ps Lily Vargis'],
+      },
+      {
+        day: '3rd Service — 11:30 AM – 1:30 PM',
+        items: ['Language: English – Telugu', 'With Dr P G Vargis & Ps Lily Vargis'],
+      },
+    ],
+  },
+  {
     id: 'refresh-prayers-fasting-2026',
     slug: 'refresh-prayers-fasting-2026',
     title: 'REFRESH — Prayers and Fasting',
