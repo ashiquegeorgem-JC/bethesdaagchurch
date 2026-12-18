@@ -66,7 +66,7 @@ export function AIChat() {
       {/* Floating button */}
       <button
         onClick={() => setChatOpen(!chatOpen)}
-        className="fixed bottom-6 left-6 z-[9999] flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-charcoal text-ivory border border-gold/40 shadow-elevated hover:bg-charcoal/90 hover:scale-105 transition-all duration-300 group"
+        className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-[70] flex items-center gap-2 px-4 py-3 sm:px-5 sm:py-3.5 rounded-full bg-charcoal text-ivory border border-gold/40 shadow-elevated hover:bg-charcoal/90 hover:scale-105 transition-all duration-300 group"
         aria-label="Ask Bethesda AI"
       >
         <svg
@@ -94,7 +94,7 @@ export function AIChat() {
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="fixed bottom-24 left-6 z-[10000] w-[calc(100vw-3rem)] max-w-sm sm:max-w-md bg-card text-card-foreground border border-sand rounded-3xl shadow-elevated overflow-hidden flex flex-col h-[480px] sm:h-[520px]"
+            className="fixed bottom-20 left-4 right-4 sm:right-auto sm:bottom-24 sm:left-6 z-[80] w-auto sm:w-full sm:max-w-md bg-card text-card-foreground border border-sand rounded-3xl shadow-elevated overflow-hidden flex flex-col max-h-[calc(100dvh-7rem)] h-[440px] sm:h-[520px]"
           >
             {/* Header */}
             <div className="bg-charcoal text-ivory p-4 px-6 flex items-center justify-between border-b border-gold/20">

@@ -60,7 +60,7 @@ export function SearchOverlay() {
   return (
     <AnimatePresence>
       {searchOpen && (
-        <div className="fixed inset-0 z-100 flex flex-col items-center p-4 sm:p-6 lg:p-12">
+        <div className="fixed inset-0 z-[100] flex flex-col items-center p-4 sm:p-6 lg:p-12">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}

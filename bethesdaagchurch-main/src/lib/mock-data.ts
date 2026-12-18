@@ -314,6 +314,8 @@ export interface EventItem {
   subtitle?: string;
   date: string;
   endDate?: string;
+  displayDate?: string;
+  isOngoing?: boolean;
   time: string;
   location: string;
   category?: string;
@@ -324,8 +326,64 @@ export interface EventItem {
   schedule?: { day: string; items: string[] }[];
 }
 
-// NOTE: Keep events sorted by date ascending. New events added must follow the same order.
-// When adding new events, insert them in chronological order so the UI renders them correctly.
+export function getLocalTodayIso(now: Date = new Date()): string {
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+export function parseIsoDateLocal(dateStr: string): Date {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  return new Date(y, (m || 1) - 1, d || 1);
+}
+
+export function formatEventDateLabel(
+  event: Pick<EventItem, 'date' | 'endDate' | 'displayDate'>,
+  monthFormat: 'short' | 'long' = 'short'
+): string {
+  if (event.displayDate) return event.displayDate;
+  const fmt = (s: string) =>
+    parseIsoDateLocal(s).toLocaleDateString('en-IN', {
+      day: 'numeric',
+      month: monthFormat,
+      year: 'numeric',
+    });
+  return event.endDate ? `${fmt(event.date)} – ${fmt(event.endDate)}` : fmt(event.date);
+}
+
+export function getPartitionedEvents(todayIso: string = getLocalTodayIso()): {
+  upcoming: EventItem[];
+  past: EventItem[];
+} {
+  const upcoming: EventItem[] = [];
+  const past: EventItem[] = [];
+
+  for (const event of EVENTS) {
+    const activeUntil = event.endDate || event.date;
+    if (activeUntil >= todayIso) {
+      upcoming.push(event);
+    } else {
+      past.push(event);
+    }
+  }
+
+  // Upcoming events: soonest/current first (ascending by date)
+  upcoming.sort((a, b) => a.date.localeCompare(b.date));
+  // Past events: most recently ended first (descending by date)
+  past.sort((a, b) => (b.endDate || b.date).localeCompare(a.endDate || a.date));
+
+  return { upcoming, past };
+}
+
+export function getNextNotificationEvent(todayIso: string = getLocalTodayIso()): EventItem | null {
+  const { upcoming } = getPartitionedEvents(todayIso);
+  // Prioritize dated upcoming/active events so notifications rotate accurately as each date passes
+  const nextDated = upcoming.find((e) => !e.isOngoing);
+  return nextDated || upcoming[0] || null;
+}
+
+// NOTE: Keep events ordered chronologically by start date ascending.
 export const EVENTS: EventItem[] = [
   {
     id: 'sunday-praise-worship-dec-06-2026',
@@ -381,6 +439,74 @@ export const EVENTS: EventItem[] = [
       'Anointed men and Women will minister on all days.',
   },
   {
+    id: 'blankets-distribution-2026',
+    slug: 'blankets-distribution-2026',
+    title: 'Blankets Distribution — For Poor & Homeless People',
+    subtitle: 'Light the Way — Give Hope',
+    date: '2026-12-14',
+    endDate: '2026-12-31',
+    displayDate: 'December 2026 • Christmas Outreach',
+    isOngoing: true,
+    time: 'Join us for the distribution',
+    location: 'Bethesda AG Church, Rajajinagar, Bangalore',
+    category: 'Outreach',
+    image: '/images/events/blankets-distribution-2026.jpg',
+    featured: true,
+    description:
+      'Light the way — give hope.\n\n' +
+      'Be part of the joy and join us for the Blankets Distribution for poor & homeless people.\n\n' +
+      '"If you help the poor, you are lending to the LORD — and he will repay you!" — Proverbs 19:17\n\n' +
+      'Loving God... Loving People... Inspiring the World\n' +
+      'Bethesda AG Church, Rajajinagar | bethesdachurchag.org',
+  },
+  {
+    id: 'or-hadash-youth-christmas-2026',
+    slug: 'or-hadash-youth-christmas-2026',
+    title: 'OR HADASH — Youth Christmas Program',
+    subtitle: 'A New Light Has Come • Youth Department',
+    date: '2026-12-19',
+    time: '6:00 PM Onwards',
+    location: 'Bethesda AG Church, Rajajinagar, Bangalore',
+    category: 'Youth',
+    image: '/images/events/youth-christmas-or-hadash-2026.jpg',
+    featured: true,
+    description:
+      'Bethesda AG Church, Rajajinagar Bangalore — Youth Department presents OR HADASH: A New Light Has Come.\n\n' +
+      'Date: Saturday, 19th December 2026\n' +
+      'Time: 6:00 PM Onwards\n\n' +
+      'Loving God... Loving People... Inspiring the World — Matthew 22:37–40 & Acts 1:8\n' +
+      'Contact: 9850400800 | bethesdachurchag.org',
+  },
+  {
+    id: 'from-prophecy-to-promise-christmas-2026',
+    slug: 'from-prophecy-to-promise-christmas-2026',
+    title: 'From Prophecy to Promise — Christmas Service',
+    subtitle: 'Isaiah 7:14 — Immanuel',
+    date: '2026-12-25',
+    time: '1st Service: 8:00 AM – 10:00 AM | 2nd Service: 10:00 AM – 12:00 PM',
+    location: 'Bethesda AG Church, Rajajinagar, Bangalore',
+    category: 'Worship',
+    image: '/images/events/christmas-day-from-prophecy-to-promise-2026.jpg',
+    featured: true,
+    description:
+      '"Therefore the Lord himself will give you a sign: The virgin will conceive and give birth to a son, and will call him Immanuel." — Isaiah 7:14\n\n' +
+      'Join us on Christmas Day, 25th December 2026 as we celebrate the promise fulfilled.\n\n' +
+      '1st Service: 8:00 AM – 10:00 AM\n' +
+      '2nd Service: 10:00 AM – 12:00 PM\n\n' +
+      'Loving God... Loving People... Inspiring the World — Matthew 22:37–40 & Acts 1:8\n' +
+      'Contact: 9850400800 | bethesdachurchag.org',
+    schedule: [
+      {
+        day: '1st Service — 8:00 AM – 10:00 AM',
+        items: ['25th December 2026', 'Bethesda AG Church, Rajajinagar, Bangalore'],
+      },
+      {
+        day: '2nd Service — 10:00 AM – 12:00 PM',
+        items: ['25th December 2026', 'Bethesda AG Church, Rajajinagar, Bangalore'],
+      },
+    ],
+  },
+  {
     id: 'thanksgiving-prayers-2026',
     slug: 'thanksgiving-prayers-2026',
     title: 'Thanksgiving Prayers',
@@ -390,12 +516,14 @@ export const EVENTS: EventItem[] = [
     time: '11 AM – 2 PM | 6 PM – 9 PM',
     location: 'Bethesda AG Church, Rajajinagar, Bangalore',
     category: 'Prayer',
-    image: '/images/events/2nd.jpeg',
+    image: '/images/events/thanksgiving-prayers-2026.jpg',
     featured: true,
     description:
       '"Give thanks to the Lord because he is good and his faithful love never ends. Let those he rescued from trouble and gathered from east, west, north, and south declare his goodness and rejoice in his lasting grace together today." — Psalm 107:1–3\n\n' +
+      'Monday, 28th December to Wednesday, 30th December 2026\n' +
       'Everyday Timings: 11 AM to 2 PM | 6 PM to 9 PM\n' +
-      'Followed by Dinner every night.\n\n' +
+      'Followed by Dinner every night.\n' +
+      'Translation Available in Hindi.\n\n' +
       'Anointed men and Women will minister on all days.',
   },
   {
@@ -414,9 +542,27 @@ export const EVENTS: EventItem[] = [
       'Join us as we close the year in worship, gratitude, and celebration of God\'s faithfulness.\n\n' +
       'Thursday, 31st December 2026 | 11 AM to 1 PM',
   },
+  {
+    id: 'crossover-watch-night-service-2026',
+    slug: 'crossover-watch-night-service-2026',
+    title: 'Crossover — Watch Night Service',
+    subtitle: 'Deuteronomy 11:11–12',
+    date: '2026-12-31',
+    time: '8:30 PM – 12:30 AM',
+    location: 'Bethesda AG Church, Rajajinagar, Bangalore',
+    category: 'Worship',
+    image: '/images/events/crossover-watch-night-service-2026.jpg',
+    featured: true,
+    description:
+      '"But the land you are crossing the Jordan to take possession of is a land of mountains and valleys that drinks rain from heaven. It is a land the Lord your God cares for; the eyes of the Lord your God are continually on it from the beginning of the year to its end." — Deuteronomy 11: 11 - 12\n\n' +
+      'Loving God... Loving People... Inspiring the World — Matthew 22:37–40 & Acts 1:8\n\n' +
+      'Date: Thursday, 31st December 2026\n' +
+      'Time: 8:30 PM to 12:30 AM\n\n' +
+      'Contact: 9850400800 | bethesdachurchag.org',
+  },
 ];
 
-export const EVENT_CATEGORIES = ['All', 'Prayer', 'Worship'];
+export const EVENT_CATEGORIES = ['All', 'Outreach', 'Youth', 'Prayer', 'Worship'];
 
 // ── Ministries ────────────────────────────────────────────────
 export const MINISTRIES = [
@@ -815,7 +961,44 @@ export const DEVOTIONALS = [
 ];
 
 // ── Gallery Items ─────────────────────────────────────────────
-export const GALLERY_ITEMS = [
+export const GALLERY_CATEGORIES = ['All', 'Refresh - Fasting & Prayers'] as const;
+
+export interface GalleryItem {
+  id: string;
+  image: string;
+  category?: string;
+  aspect?: string;
+}
+
+export const GALLERY_ITEMS: GalleryItem[] = [
+  { id: "refresh-photo-01", image: "/images/gallery/refresh/refresh-01.jpeg", category: "Refresh - Fasting & Prayers" },
+  { id: "refresh-photo-02", image: "/images/gallery/refresh/refresh-02.jpeg", category: "Refresh - Fasting & Prayers" },
+  { id: "refresh-photo-03", image: "/images/gallery/refresh/refresh-03.jpeg", category: "Refresh - Fasting & Prayers" },
+  { id: "refresh-photo-04", image: "/images/gallery/refresh/refresh-04.jpeg", category: "Refresh - Fasting & Prayers" },
+  { id: "refresh-photo-05", image: "/images/gallery/refresh/refresh-05.jpeg", category: "Refresh - Fasting & Prayers" },
+  { id: "refresh-photo-06", image: "/images/gallery/refresh/refresh-06.jpeg", category: "Refresh - Fasting & Prayers" },
+  { id: "refresh-photo-07", image: "/images/gallery/refresh/refresh-07.jpeg", category: "Refresh - Fasting & Prayers" },
+  { id: "refresh-photo-08", image: "/images/gallery/refresh/refresh-08.jpeg", category: "Refresh - Fasting & Prayers" },
+  { id: "refresh-photo-09", image: "/images/gallery/refresh/refresh-09.jpeg", category: "Refresh - Fasting & Prayers" },
+  { id: "refresh-photo-10", image: "/images/gallery/refresh/refresh-10.jpeg", category: "Refresh - Fasting & Prayers" },
+  { id: "refresh-photo-11", image: "/images/gallery/refresh/refresh-11.jpeg", category: "Refresh - Fasting & Prayers" },
+  { id: "refresh-photo-12", image: "/images/gallery/refresh/refresh-12.jpeg", category: "Refresh - Fasting & Prayers" },
+  { id: "refresh-photo-13", image: "/images/gallery/refresh/refresh-13.jpeg", category: "Refresh - Fasting & Prayers" },
+  { id: "refresh-photo-14", image: "/images/gallery/refresh/refresh-14.jpeg", category: "Refresh - Fasting & Prayers" },
+  { id: "refresh-photo-15", image: "/images/gallery/refresh/refresh-15.jpeg", category: "Refresh - Fasting & Prayers" },
+  { id: "refresh-photo-16", image: "/images/gallery/refresh/refresh-16.jpeg", category: "Refresh - Fasting & Prayers" },
+  { id: "refresh-photo-17", image: "/images/gallery/refresh/refresh-17.jpeg", category: "Refresh - Fasting & Prayers" },
+  { id: "refresh-photo-18", image: "/images/gallery/refresh/refresh-18.jpeg", category: "Refresh - Fasting & Prayers" },
+  { id: "refresh-photo-19", image: "/images/gallery/refresh/refresh-19.jpeg", category: "Refresh - Fasting & Prayers" },
+  { id: "refresh-photo-20", image: "/images/gallery/refresh/refresh-20.jpeg", category: "Refresh - Fasting & Prayers" },
+  { id: "refresh-photo-21", image: "/images/gallery/refresh/refresh-21.jpeg", category: "Refresh - Fasting & Prayers" },
+  { id: "refresh-photo-22", image: "/images/gallery/refresh/refresh-22.jpeg", category: "Refresh - Fasting & Prayers" },
+  { id: "refresh-photo-23", image: "/images/gallery/refresh/refresh-23.jpeg", category: "Refresh - Fasting & Prayers" },
+  { id: "refresh-photo-24", image: "/images/gallery/refresh/refresh-24.jpeg", category: "Refresh - Fasting & Prayers" },
+  { id: "refresh-photo-25", image: "/images/gallery/refresh/refresh-25.jpeg", category: "Refresh - Fasting & Prayers" },
+  { id: "refresh-photo-26", image: "/images/gallery/refresh/refresh-26.jpeg", category: "Refresh - Fasting & Prayers" },
+  { id: "refresh-photo-27", image: "/images/gallery/refresh/refresh-27.jpeg", category: "Refresh - Fasting & Prayers" },
+  { id: "refresh-photo-28", image: "/images/gallery/refresh/refresh-28.jpeg", category: "Refresh - Fasting & Prayers" },
   { id: "bagc-photo-01", image: "/images/gallery/bagc-01.jpeg", aspect: "portrait" },
   { id: "bagc-photo-02", image: "/images/gallery/bagc-02.jpeg", aspect: "portrait" },
   { id: "bagc-photo-03", image: "/images/gallery/bagc-03.jpeg", aspect: "portrait" },

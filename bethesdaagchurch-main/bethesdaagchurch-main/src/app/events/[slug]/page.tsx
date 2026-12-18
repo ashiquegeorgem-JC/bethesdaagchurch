@@ -6,7 +6,7 @@ import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
-import { EVENTS } from '@/lib/mock-data';
+import { EVENTS, formatEventDateLabel } from '@/lib/mock-data';
 import AppImage from '@/components/ui/AppImage';
 import { SearchOverlay } from '@/components/ui/SearchOverlay';
 import { ToastContainer } from '@/components/ui/Toast';
@@ -17,14 +17,6 @@ export default function SingleEventPage({ params }: { params: Promise<{ slug: st
   const resolvedParams = use(params);
 
   const event = EVENTS.find((e) => e.slug === resolvedParams.slug);
-
-  function formatDate(dateStr: string) {
-    return new Date(dateStr).toLocaleDateString('en-IN', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-    });
-  }
 
   if (!event) {
     return (
@@ -98,7 +90,7 @@ export default function SingleEventPage({ params }: { params: Promise<{ slug: st
                 Event Reminder
               </span>
               <p className="text-sm font-semibold text-white">
-                Scheduled for {formatDate(event.date)}{(event as any).endDate ? ` – ${formatDate((event as any).endDate)}` : ''} — {event.location}
+                {formatEventDateLabel(event, 'long')} — {event.location}
               </p>
             </div>
           </div>
@@ -118,7 +110,7 @@ export default function SingleEventPage({ params }: { params: Promise<{ slug: st
           <div className="bg-card border border-border p-8 sm:p-10 rounded-3xl shadow-sm mt-8 space-y-6">
             <div className="space-y-2">
               <span className="text-xs text-gold font-bold uppercase tracking-wider">
-                {formatDate(event.date)}{(event as any).endDate ? ` – ${formatDate((event as any).endDate)}` : ''} • {event.time}
+                {formatEventDateLabel(event, 'long')} • {event.time}
               </span>
               <h1 className="font-display font-bold text-display-md text-foreground leading-tight">
                 {event.title}

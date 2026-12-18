@@ -48,7 +48,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-7">
+          <nav className="hidden lg:flex items-center lg:gap-5 xl:gap-7">
             <Link
               href="/"
               className="text-body-sm font-medium text-charcoal/90 dark:text-ivory/90 hover:text-gold transition-colors"

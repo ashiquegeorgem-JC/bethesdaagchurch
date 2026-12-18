@@ -6,7 +6,7 @@ import { CHURCH_INFO } from '@/lib/mock-data';
 
 export default function Footer() {
   return (
-    <footer className="bg-charcoal text-ivory border-t border-gold/20 pt-16 pb-8 relative overflow-hidden">
+    <footer className="bg-charcoal text-ivory border-t border-gold/20 pt-16 pb-24 sm:pb-14 lg:pb-10 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Promise Band */}
         <div className="bg-charcoal-light/60 backdrop-blur-xl rounded-3xl p-6 sm:p-8 mb-16 text-center border border-gold/20 shadow-card">
