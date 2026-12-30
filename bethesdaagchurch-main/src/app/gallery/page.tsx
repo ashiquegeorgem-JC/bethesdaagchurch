@@ -1,5 +1,5 @@
 'use client';
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
@@ -8,17 +8,35 @@ import { SearchOverlay } from '@/components/ui/SearchOverlay';
 import { ToastContainer } from '@/components/ui/Toast';
 import { Modal } from '@/components/ui/Modal';
 import { AIChat } from '@/components/AIChat';
-import { GALLERY_CATEGORIES, GALLERY_ITEMS } from '@/lib/mock-data';
+import { GALLERY_CATEGORIES, GALLERY_ITEMS, type GalleryItem } from '@/lib/mock-data';
+
+const CHRISTMAS_CATEGORY = 'From Prophecy to Promise — Christmas Service';
+
+function shuffleItems(items: GalleryItem[]): GalleryItem[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
 
 export default function GalleryPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [allItemsOrder, setAllItemsOrder] = useState<GalleryItem[]>(GALLERY_ITEMS);
+
+  useEffect(() => {
+    const christmasItems = GALLERY_ITEMS.filter((item) => item.category === CHRISTMAS_CATEGORY);
+    const otherItems = GALLERY_ITEMS.filter((item) => item.category !== CHRISTMAS_CATEGORY);
+    setAllItemsOrder([...shuffleItems(christmasItems), ...otherItems]);
+  }, []);
 
   const filteredItems = useMemo(() => {
-    if (selectedCategory === 'All') return GALLERY_ITEMS;
+    if (selectedCategory === 'All') return allItemsOrder;
     return GALLERY_ITEMS.filter((item) => item.category === selectedCategory);
-  }, [selectedCategory]);
+  }, [selectedCategory, allItemsOrder]);
 
   const handleCategoryChange = (category: string) => {
     setSelectedCategory(category);
@@ -78,23 +96,34 @@ export default function GalleryPage() {
 
         {/* Gallery — True Masonry (unusual arrangement, photos fully visible, no descriptions) */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 mb-12">
-          <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-3 sm:gap-4 space-y-3 sm:space-y-4">
-            {filteredItems.map((item, idx) => (
-              <div
-                key={item.id}
-                onClick={() => openImage(idx)}
-                className="break-inside-avoid group relative rounded-2xl overflow-hidden cursor-pointer border border-border shadow-sm hover:shadow-2xl hover:border-gold/60 transition-all duration-300 bg-sand/10"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={item.image}
-                  alt="Bethesda AG Church"
-                  className="w-full h-auto block object-contain group-hover:scale-[1.02] transition-transform duration-500"
-                  loading="lazy"
-                />
-              </div>
-            ))}
-          </div>
+          {filteredItems.length > 0 ? (
+            <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-3 sm:gap-4 space-y-3 sm:space-y-4">
+              {filteredItems.map((item, idx) => (
+                <div
+                  key={item.id}
+                  onClick={() => openImage(idx)}
+                  className="break-inside-avoid group relative rounded-2xl overflow-hidden cursor-pointer border border-border shadow-sm hover:shadow-2xl hover:border-gold/60 transition-all duration-300 bg-sand/10"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.image}
+                    alt={item.category || 'Bethesda AG Church'}
+                    className="w-full h-auto block object-contain group-hover:scale-[1.02] transition-transform duration-500"
+                    loading="lazy"
+                  />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-16 px-4 rounded-2xl border border-dashed border-border bg-card">
+              <p className="font-display text-heading-sm text-foreground font-semibold">
+                {selectedCategory}
+              </p>
+              <p className="text-sm text-muted-text mt-2">
+                No photos have been added to this folder yet.
+              </p>
+            </div>
+          )}
         </section>
       </main>
 

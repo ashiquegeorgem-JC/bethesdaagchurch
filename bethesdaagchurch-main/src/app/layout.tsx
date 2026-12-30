@@ -5,7 +5,6 @@ import '../styles/tailwind.css';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { AppProvider } from '@/context/AppContext';
 import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
-import ChristmasEffect from '@/components/christmas/ChristmasEffect';
 
 const cormorantGaramond = Cormorant_Garamond({
   subsets: ['latin'],
@@ -72,7 +71,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider>
           <AppProvider>
             {children}
-            <ChristmasEffect />
             <FloatingWhatsApp />
           </AppProvider>
         </ThemeProvider>

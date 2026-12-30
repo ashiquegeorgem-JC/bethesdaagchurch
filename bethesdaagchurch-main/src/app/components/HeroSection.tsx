@@ -8,7 +8,7 @@ import { IMAGES } from '@/lib/mock-data';
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-[85vh] sm:min-h-[90vh] flex flex-col justify-between overflow-hidden bg-ivory text-charcoal pt-16 sm:pt-20 pb-0">
+    <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-ivory text-charcoal py-20">
       {/* Sunlit Worship Background Image with Light Peaceful Overlay */}
       <div className="absolute inset-0 z-0">
         <AppImage
@@ -23,7 +23,7 @@ export default function HeroSection() {
       </div>
 
       {/* Hero Content */}
-      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-4 pb-6 my-auto">
+      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {/* Eyebrow */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -84,20 +84,21 @@ export default function HeroSection() {
             </Button>
           </a>
         </motion.div>
-      </div>
 
-      {/* Static Nativity Graphic — Absolute Bottom of Hero, Full-Width, Zero Gap */}
-      <div
-        aria-hidden="true"
-        className="relative z-10 w-full pointer-events-none select-none mt-auto leading-none overflow-hidden"
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/nativity-hero-bottom.png"
-          alt=""
-          className="w-full h-auto block max-h-[160px] sm:max-h-[200px] md:max-h-[240px] lg:max-h-[280px] xl:max-h-[320px] object-cover object-bottom"
-          loading="eager"
-        />
+        {/* Scroll Indicator */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.8 }}
+          className="mt-16 flex flex-col items-center gap-2"
+        >
+          <span className="text-[10px] uppercase tracking-widest text-muted-text font-medium">
+            Scroll to explore
+          </span>
+          <div className="w-5 h-9 border border-gold/40 rounded-full flex justify-center p-1">
+            <div className="w-1.5 h-2 bg-gold rounded-full animate-bounce" />
+          </div>
+        </motion.div>
       </div>
     </section>
   );
