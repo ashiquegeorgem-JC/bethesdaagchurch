@@ -198,8 +198,8 @@ export default function Header() {
             </Link>
           </nav>
 
-          {/* Right Action Cluster */}
-          <div className="flex items-center gap-3">
+          {/* Right Action Cluster (balances centered desktop nav) */}
+          <div className="flex items-center justify-end gap-3 lg:w-[190px] shrink-0">
             <button
               onClick={() => setMobileMenuOpen(true)}
               className="p-2 text-charcoal hover:text-gold lg:hidden transition-colors"
